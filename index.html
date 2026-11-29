@@ -2501,18 +2501,22 @@
         $("serviceSelect").value = n;
       }
       function contactWA() {
-        if (!SETTINGS.whatsapp)
-          return alert("Configure o WhatsApp em SETTINGS.");
-        window.open(
-          "https://wa.me/+5553997073648" +
-            SETTINGS.whatsapp +
-            "?text=" +
-            encodeURIComponent(
-              "Olá! Gostaria de orçamento para " + $("chatservice").value,
-            ),
-          "_blank",
-          "noopener",
-        );
+    const telefone = "5553997073648";
+    const servico = document.getElementById("chatservice").value;
+
+    const mensagem =
+        "Olá, Durand Tech Systen!\n\n" +
+        "Gostaria de solicitar um orçamento.\n\n" +
+        "Serviço: " + servico + "\n\n" +
+        "Aguardo atendimento. Obrigado!";
+
+    const url = "https://web.whatsapp.com/send?phone="
+        + telefone
+        + "&text="
+        + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
       }
       function proposal(id) {
         const x = db.orcamentos.find((y) => y.id === id);
