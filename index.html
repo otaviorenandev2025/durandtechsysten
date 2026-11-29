@@ -1,206 +1,2554 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A Durand Tech Systen transforma ideias em soluções digitais: sites, sistemas, automações e suporte técnico.">
-  <meta name="theme-color" content="#080b0a">
-  <title>Durand Tech Systen — Tecnologia que impulsiona</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon-dt.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <!-- Fundo decorativo: brilho neon sutil -->
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Durand Tech Systen, início">
-        <span class="brand-mark">D<span>+</span></span>
-        <span class="brand-name">DURAND <b>TECH SYSTEN</b></span>
-      </a>
-
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#solucoes">Soluções</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#processo">Como funciona</a>
-        <a href="dt_orcamento.html" target="_blank" rel="noopener noreferrer" data-open-quote>Orçamento</a>
-        <a href="#contato" class="nav-cta">Vamos conversar <span>↗</span></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#080d19" />
+    <title>Durand Tech Systen |A sua parceira digital</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #edf5ff;
+        background:
+          radial-gradient(ellipse at 15% 10%, #233064 0, transparent 40%),
+          radial-gradient(ellipse at 90% 45%, #302052 0, transparent 45%),
+          #080d19;
+        background-attachment: fixed;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      a {
+        color: #8ce9ff;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid #ffffff24;
+        border-radius: 12px;
+        padding: 12px 18px;
+        background: #ffffff0c;
+        color: inherit;
+      }
+      button:hover {
+        background: #ffffff20;
+      }
+      button.primary {
+        background: linear-gradient(110deg, #315edb, #784bd8);
+        border: 0;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 6%;
+        background: #080d19bb;
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid #ffffff18;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+      .brand span {
+        color: #75e4ff;
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 30px 24px;
+      }
+      section {
+        margin: 35px 0 65px;
+      }
+      .glass {
+        background: linear-gradient(135deg, #ffffff10, #ffffff05);
+        border: 1px solid #ffffff20;
+        border-radius: 22px;
+        padding: 24px;
+        backdrop-filter: blur(18px);
+        box-shadow: 0 16px 55px #0003;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 35px;
+        align-items: center;
+        min-height: 480px;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1.03;
+        letter-spacing: -3px;
+        margin: 20px 0;
+      }
+      h2 {
+        font-size: 30px;
+      }
+      h3 {
+        margin-top: 0;
+      }
+      p,
+      small {
+        color: #aabbd2;
+        line-height: 1.7;
+      }
+      .accent {
+        color: #80dfff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+      }
+      .metric {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 12px 0;
+      }
+      .tag {
+        color: #82e9cf;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 20px;
+        background: #ffffff10;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #5b75ff, #70e8df);
+        border-radius: 20px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ffffff25;
+        border-radius: 10px;
+        background: #10182a;
+        color: white;
+        margin: 6px 0 14px;
+      }
+      label {
+        color: #bdcce0;
+      }
+      textarea {
+        min-height: 90px;
+      }
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: #93a4bc;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 20px;
+      }
+      .side button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 8px 0;
+      }
+      .side button.active {
+        background: #535ac94a;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #ffffff14;
+      }
+      th {
+        color: #aabbd2;
+      }
+      dialog {
+        color: white;
+        background: #111a2c;
+        border: 1px solid #ffffff30;
+        border-radius: 20px;
+        width: min(540px, 95vw);
+      }
+      dialog::backdrop {
+        background: #0009;
+        backdrop-filter: blur(5px);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .danger {
+        color: #ff9da9;
+      }
+      .chart {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        height: 150px;
+      }
+      .chart div {
+        flex: 1;
+        text-align: center;
+        font-size: 11px;
+        color: #aabbd2;
+      }
+      .chart i {
+        display: block;
+        background: linear-gradient(#79dfff, #6554da);
+        border-radius: 8px 8px 0 0;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 760px) {
+        .hero,
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          display: flex;
+          overflow: auto;
+        }
+        .side button {
+          width: auto;
+          white-space: nowrap;
+        }
+        header {
+          position: static;
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+        main {
+          padding: 15px;
+        }
+        .glass {
+          padding: 16px;
+        }
+      }
+      .hero .glass {
+        box-shadow: 0 0 65px #6554da33;
+      }
+      .glass {
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .glass:hover {
+        border-color: #80dfff55;
+      }
+      .side {
+        align-self: start;
+        position: sticky;
+        top: 95px;
+      }
+      @media (max-width: 760px) {
+        .side {
+          position: static;
+        }
+      }
+      .chatlog {
+        max-height: 250px;
+        overflow: auto;
+      }
+      .notice {
+        color: #f7d78b;
+      }
+      .kanban {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(210px, 1fr));
+        gap: 12px;
+        overflow: auto;
+      }
+      .lane {
+        margin: 0;
+        padding: 14px;
+        min-height: 280px;
+      }
+      .deal {
+        background: #ffffff0b;
+        border: 1px solid #ffffff20;
+        padding: 12px;
+        border-radius: 12px;
+        margin: 12px 0;
+      }
+      .deal button {
+        padding: 6px 9px;
+      }
+      .layout > * {
+        min-width: 0;
+      }
+      @media print {
+        header,
+        .side,
+        button,
+        #reportMonth {
+          display: none !important;
+        }
+        body {
+          background: white;
+          color: black;
+        }
+        .layout {
+          display: block;
+        }
+        .glass {
+          background: white;
+          color: black;
+          box-shadow: none;
+        }
+        small,
+        p {
+          color: #333;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
+      <nav>
+        <a href="#servicos" onclick="site()">Serviços</a
+        ><a href="#contato" onclick="site()">Orçamento</a
+        ><button onclick="portal()">Portal do cliente</button
+        ><button onclick="admin()">Central de gestão ↗</button>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero -->
-    <section class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="status-dot"></span> TECNOLOGIA • DESENVOLVIMENTO • INOVAÇÃO</div>
-          <h1>Ideias inteligentes.<br><span class="gradient-text">Soluções digitais</span><br>que fazem acontecer.</h1>
-          <p class="hero-description">Criamos experiências digitais, sistemas sob medida e ferramentas que simplificam o seu dia a dia — da primeira ideia à solução pronta.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contato">Inicie seu projeto <span>↗</span></a>
-            <a class="button button-quiet" href="#solucoes">Explore as soluções <span>↓</span></a>
+    </header>
+    <main id="site">
+      <section class="hero">
+        <div>
+          <span class="tag">● TECNOLOGIA SOB MEDIDA</span>
+          <h1>
+            Transformamos ideias em <span class="accent">tecnologia.</span>
+          </h1>
+          <p>
+            Sistemas, sites, automações e aplicativos desenvolvidos para
+            simplificar processos e impulsionar negócios.
+          </p>
+          <a href="#contato"
+            ><button class="primary">Solicitar orçamento</button></a
+          >
+          <a href="#servicos">Conhecer soluções →</a>
+        </div>
+        <div class="glass">
+          <span class="tag">BUSINESS HUB / PRÉVIA</span>
+          <h2>Seu negócio, conectado.</h2>
+          <div class="grid">
+            <div class="glass">
+              <small>Projetos</small>
+              <div class="metric">360°</div>
+            </div>
+            <div class="glass">
+              <small>Gestão</small>
+              <div class="metric">Digital</div>
+            </div>
           </div>
-          <a class="quote-hero-link" href="dt_orcamento.html" data-open-quote>Pedir orçamento pelo chat <span aria-hidden="true">↗</span></a>
-          <div class="hero-proof">
-            <div class="proof-icon">✳</div>
-            <p><strong>Seu próximo passo começa aqui.</strong><br><span>Tecnologia pensada para o seu negócio.</span></p>
+          <p>Planejamento · Desenvolvimento · Suporte</p>
+          <div class="bar"><i style="width: 85%"></i></div>
+          <div class="bar"><i style="width: 62%"></i></div>
+          <small>Ilustração da interface, não indicadores reais.</small>
+          <pre
+            id="terminal"
+            aria-hidden="true"
+            style="color: #82e9cf; white-space: pre-wrap"
+          ></pre>
+        </div>
+      </section>
+      <section id="servicos">
+        <span class="tag">NOSSAS SOLUÇÕES</span>
+        <h2>Tecnologia para cada desafio.</h2>
+        <div class="grid" id="services"></div>
+      </section>
+      <section id="contato" class="glass">
+        <h2>Vamos construir seu projeto?</h2>
+        <form id="lead">
+          <div class="grid">
+            <label>Nome<input name="nome" required /></label
+            ><label
+              >Contato (e-mail ou telefone)<input name="contato" required
+            /></label>
           </div>
+          <label
+            >Serviço<select name="servico" id="serviceSelect"></select></label
+          ><label
+            >Conte sobre seu projeto<textarea
+              name="descricao"
+              required
+            ></textarea></label
+          ><button class="primary">Registrar solicitação</button>
+          <p id="leadmsg">
+            Nesta versão demonstrativa, a solicitação fica salva neste
+            navegador.
+          </p>
+        </form>
+      </section>
+    </main>
+    <main id="admin" hidden>
+      <div class="row between">
+        <div>
+          <span class="tag">WORKSPACE / V5</span>
+          <h2>Central de gestão</h2>
         </div>
-
-        <section class="service-terminal" aria-labelledby="terminal-title">
-          <header class="terminal-header">
-            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <h2 id="terminal-title">Terminal de serviços</h2>
-          </header>
-          <div class="terminal-body">
-            <p class="terminal-prompt" aria-hidden="true"><span>$</span> <code data-terminal-command>listar-servicos</code></p>
-            <ul class="terminal-services">
-              <li><a href="#servico-sites">Sites &amp; Landing Pages<span aria-hidden="true">↗</span></a></li>
-              <li><a href="#servico-sistemas">Sistemas sob medida<span aria-hidden="true">↗</span></a></li>
-              <li><a href="#servico-automacao">Automação &amp; Python<span aria-hidden="true">↗</span></a></li>
-              <li><a href="#servico-suporte">Suporte &amp; Manutenção<span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </section>
+        <button onclick="site()">Voltar ao site</button>
       </div>
-      <div class="hero-bottom container"><span>DESENVOLVIMENTO SOB MEDIDA</span><span class="scroll-hint">ROLE PARA DESCOBRIR <b>↓</b></span></div>
+      <div class="layout">
+        <aside class="glass side" id="side"></aside>
+        <div id="panel"></div>
+      </div>
+    </main>
+    <main id="portal" hidden>
+      <div class="glass">
+        <h2>Portal do cliente</h2>
+        <p>Entre com seu e-mail e senha cadastrados no Supabase.</p>
+        <form id="clientLogin">
+          <input
+            name="email"
+            type="email"
+            placeholder="E-mail"
+            required
+          /><input
+            name="password"
+            type="password"
+            placeholder="Senha"
+            required
+          /><button class="primary">Entrar</button>
+        </form>
+        <div id="clientRows"></div>
+        <button onclick="logout()">Sair</button>
+      </div>
+    </main>
+    <dialog id="auth">
+      <form id="login">
+        <h2>Central administrativa</h2>
+        <p id="mode"></p>
+        <input name="email" type="email" placeholder="E-mail" /><input
+          name="password"
+          type="password"
+          placeholder="Senha"
+        /><button class="primary">Entrar</button
+        ><button
+          type="button"
+          onclick="document.getElementById('auth').close()"
+        >
+          Cancelar
+        </button>
+      </form>
+    </dialog>
+    <section
+      class="glass"
+      style="max-width: 700px; margin: 20px auto"
+      id="assistant"
+    >
+      <h3>Assistente de orçamento</h3>
+      <div id="chatlog" class="chatlog">
+        <p>Escolha uma solução para consultar o preço inicial.</p>
+      </div>
+      <select id="chatservice"></select
+      ><button onclick="chatQuote()">Consultar estimativa</button>
+      <button onclick="contactWA()">WhatsApp</button>
     </section>
-
-    <!-- Soluções -->
-    <section class="section solutions-section" id="solucoes">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">O QUE FAZEMOS</div><h2>Tecnologia com <span class="gradient-text">propósito.</span></h2></div>
-          <p>Ferramentas e experiências digitais desenvolvidas para resolver desafios reais e abrir novas possibilidades.</p>
+    <footer>© Durand Tech Systen · Business Hub V5</footer>
+    <dialog id="modal">
+      <form id="editor">
+        <h2 id="modalTitle"></h2>
+        <div id="fields"></div>
+        <div class="row">
+          <button class="primary">Salvar</button
+          ><button type="button" onclick="modal.close()">Cancelar</button>
         </div>
+      </form>
+    </dialog>
+    <dialog id="pixDialog" style="text-align: center; max-width: 390px">
+      <h2>Pagamento via Pix</h2>
+      <div class="metric" id="pixValue"></div>
+      <canvas
+        id="pixCanvas"
+        style="
+          width: 100%;
+          max-width: 320px;
+          height: auto;
+          image-rendering: pixelated;
+          margin: 16px auto;
+          display: block;
+        "
+        aria-label="QR Code Pix"
+      ></canvas>
+      <p>
+        Escaneie no aplicativo do seu banco e confira o destinatário e o valor.
+        A confirmação é manual.
+      </p>
+      <button onclick="pixDownload()">Salvar QR Code</button>
+      <button onclick="document.getElementById('pixDialog').close()">
+        Fechar
+      </button>
+    </dialog>
+    <script>
+      /* QRCode by Kazuhiko Arase, MIT license; bundled locally. */
+      const DurandQR = (() => {
+        const modules = {
+          "./QR8bitByte": function (module, exports, require) {
+            var QRMode = require("./QRMode");
 
-        <div class="solution-grid">
-          <article class="solution-card reveal" id="servico-sites">
-            <div class="service-icon"></div><span class="service-number">01 / WEB</span>
-            <h3>Sites & Landing Pages</h3>
-            <p>Presença digital marcante, responsiva e construída para apresentar sua marca e transformar visitas em oportunidades.</p>
-            <a href="#contato" class="text-link" data-service="Sites e landing pages">Criar presença digital <span>↗</span></a>
-          </article>
-          <article class="solution-card reveal" id="servico-sistemas">
-            <div class="service-icon"></div><span class="service-number">02 / SOFTWARE</span>
-            <h3>Sistemas sob medida</h3>
-            <p>Aplicações e plataformas que organizam processos, centralizam informações e acompanham o crescimento do seu negócio.</p>
-            <a href="#contato" class="text-link" data-service="Sistemas sob medida">Construir meu sistema <span>↗</span></a>
-          </article>
-          <article class="solution-card reveal" id="servico-automacao">
-            <div class="service-icon"></div><span class="service-number">03 / PYTHON</span>
-            <h3>Automação & Python</h3>
-            <p>Softwares e automações para reduzir tarefas repetitivas, ganhar tempo e tornar rotinas mais eficientes.</p>
-            <a href="#contato" class="text-link" data-service="Automação e desenvolvimento Python">Automatizar processos <span>↗</span></a>
-          </article>
-          <article class="solution-card reveal" id="servico-suporte">
-            <div class="service-icon"></div><span class="service-number">04 / SUPPORT</span>
-            <h3>Suporte & Manutenção</h3>
-            <p>Assistência técnica e suporte para manter seus equipamentos e recursos tecnológicos funcionando bem.</p>
-            <a href="#contato" class="text-link" data-service="Suporte técnico e manutenção">Solicitar suporte <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
+            function QR8bitByte(data) {
+              this.mode = QRMode.MODE_8BIT_BYTE;
+              this.data = data;
+            }
 
-    <!-- Sobre -->
-    <section class="section about-section" id="sobre">
-      <div class="container about-grid">
-        <div class="about-art reveal">
-          <div class="about-frame">
-            <span class="frame-corner corner-tl"></span><span class="frame-corner corner-br"></span>
-            <div class="big-symbol">D<span>+</span></div>
-            <div class="art-label">DURAND TECH SYSTEN<br><small>INNOVATION IN MOTION</small></div>
-            <div class="art-coordinate">BR / DIGITAL</div>
-          </div>
-        </div>
-        <div class="about-copy reveal">
-          <div class="eyebrow">SOBRE A DURAND</div>
-          <h2>Mais do que código.<br><span class="gradient-text">Uma parceria tecnológica.</span></h2>
-          <p>A Durand Tech Systen acredita que a tecnologia deve trabalhar a favor das pessoas e dos negócios. Por isso, cada projeto começa entendendo o desafio — e termina com uma solução prática, moderna e preparada para evoluir.</p>
-          <ul class="feature-list">
-            <li><span>✓</span> Soluções pensadas para cada necessidade</li>
-            <li><span>✓</span> Design moderno e experiência intuitiva</li>
-            <li><span>✓</span> Código organizado para evoluir com o projeto</li>
-          </ul>
-          <a href="#contato" class="button button-outline">Conheça nosso trabalho <span>↗</span></a>
-        </div>
-      </div>
-    </section>
+            QR8bitByte.prototype = {
+              getLength: function () {
+                return this.data.length;
+              },
 
-    <!-- Processo -->
-    <section class="section process-section" id="processo">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">NOSSO PROCESSO</div><h2>Do desafio à <span class="gradient-text">entrega.</span></h2></div>
-          <p>Um caminho claro, colaborativo e focado no que realmente importa: a sua necessidade.</p>
-        </div>
-        <div class="process-grid">
-          <div class="process-step reveal"><span class="step-index">01</span><div class="step-line"></div><h3>Entender</h3><p>Conversamos sobre sua ideia, seus objetivos e o desafio a resolver.</p></div>
-          <div class="process-step reveal"><span class="step-index">02</span><div class="step-line"></div><h3>Planejar</h3><p>Definimos a estrutura, os recursos e a melhor estratégia técnica.</p></div>
-          <div class="process-step reveal"><span class="step-index">03</span><div class="step-line"></div><h3>Desenvolver</h3><p>Construímos, testamos e refinamos a solução com atenção aos detalhes.</p></div>
-          <div class="process-step reveal"><span class="step-index">04</span><div class="step-line"></div><h3>Entregar</h3><p>Você recebe uma solução pronta para usar e preparada para evoluir.</p></div>
-        </div>
-      </div>
-    </section>
+              write: function (buffer) {
+                for (var i = 0; i < this.data.length; i++) {
+                  // not JIS ...
+                  buffer.put(this.data.charCodeAt(i), 8);
+                }
+              },
+            };
 
-    <!-- CTA -->
-    <section class="section contact-section" id="contato">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-orb" aria-hidden="true"></div>
-          <div class="contact-content">
-            <div class="eyebrow"><span class="status-dot"></span> SEU PROJETO PODE COMEÇAR AGORA</div>
-            <h2>Vamos transformar<br><span class="gradient-text">sua ideia em realidade?</span></h2>
-            <p>Conte um pouco do que você precisa. Vamos encontrar juntos a solução ideal.</p>
-            <a class="button button-primary" id="whatsapp-cta" href="https://wa.me/53997073648?text=Olá%2C%20Durand%20Tech%20Systen!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <span>↗</span></a>
-          </div>
-          <div class="contact-side"><span class="side-mark">D<span>+</span></span><span>LET'S BUILD<br>WHAT'S NEXT.</span></div>
-        </div>
-      </div>
-    </section>
-  </main>
+            module.exports = QR8bitByte;
+          },
+          "./QRBitBuffer": function (module, exports, require) {
+            function QRBitBuffer() {
+              this.buffer = [];
+              this.length = 0;
+            }
 
-  <footer class="site-footer">
-    <div class="container footer-top">
-      <a class="brand" href="#top"><span class="brand-mark">D<span>+</span></span><span class="brand-name">DURAND <b>TECH SYSTEN</b></span></a>
-      <p>Tecnologia que impulsiona.<br>Soluções que conectam.</p>
-      <a class="footer-link" href="https://www.durandtechsysten.com.br/" target="_blank" rel="noopener noreferrer">durandtechsysten.com.br ↗</a>
-    </div>
-    <div class="container footer-bottom"><span>© <span id="current-year"></span> Durand Tech Systen. Todos os direitos reservados.</span><a href="#top">Voltar ao topo ↑</a></div>
-  </footer>
+            QRBitBuffer.prototype = {
+              get: function (index) {
+                var bufIndex = Math.floor(index / 8);
+                return ((this.buffer[bufIndex] >>> (7 - (index % 8))) & 1) == 1;
+              },
 
-  <dialog class="quote-dialog" id="quote-chat" aria-labelledby="quote-title">
-    <div class="quote-header">
-      <div>
-        <h2 id="quote-title">Orçamento</h2>
-        <p>Durand Tech Systen</p>
-      </div>
-      <button type="button" class="quote-close" aria-label="Fechar chat">×</button>
-    </div>
-    <div class="quote-content">
-      <div class="quote-messages" role="log" aria-label="Conversa de orçamento"></div>
-      <div class="quote-options" aria-label="Opções de resposta"></div>
-    </div>
-    <form class="quote-form">
-      <label for="quote-reply">Sua resposta</label>
-      <div class="quote-input">
-        <input id="quote-reply" name="reply" type="text" maxlength="450" autocomplete="off" required>
-        <button type="submit">Enviar</button>
-      </div>
-    </form>
-  </dialog>
+              put: function (num, length) {
+                for (var i = 0; i < length; i++) {
+                  this.putBit(((num >>> (length - i - 1)) & 1) == 1);
+                }
+              },
 
-  <script src="main.js"></script>
-</body>
+              getLengthInBits: function () {
+                return this.length;
+              },
+
+              putBit: function (bit) {
+                var bufIndex = Math.floor(this.length / 8);
+                if (this.buffer.length <= bufIndex) {
+                  this.buffer.push(0);
+                }
+
+                if (bit) {
+                  this.buffer[bufIndex] |= 0x80 >>> (this.length % 8);
+                }
+
+                this.length++;
+              },
+            };
+
+            module.exports = QRBitBuffer;
+          },
+          "./QRErrorCorrectLevel": function (module, exports, require) {
+            module.exports = {
+              L: 1,
+              M: 0,
+              Q: 3,
+              H: 2,
+            };
+          },
+          "./QRMaskPattern": function (module, exports, require) {
+            module.exports = {
+              PATTERN000: 0,
+              PATTERN001: 1,
+              PATTERN010: 2,
+              PATTERN011: 3,
+              PATTERN100: 4,
+              PATTERN101: 5,
+              PATTERN110: 6,
+              PATTERN111: 7,
+            };
+          },
+          "./QRMath": function (module, exports, require) {
+            var QRMath = {
+              glog: function (n) {
+                if (n < 1) {
+                  throw new Error("glog(" + n + ")");
+                }
+
+                return QRMath.LOG_TABLE[n];
+              },
+
+              gexp: function (n) {
+                while (n < 0) {
+                  n += 255;
+                }
+
+                while (n >= 256) {
+                  n -= 255;
+                }
+
+                return QRMath.EXP_TABLE[n];
+              },
+
+              EXP_TABLE: new Array(256),
+
+              LOG_TABLE: new Array(256),
+            };
+
+            for (var i = 0; i < 8; i++) {
+              QRMath.EXP_TABLE[i] = 1 << i;
+            }
+            for (var i = 8; i < 256; i++) {
+              QRMath.EXP_TABLE[i] =
+                QRMath.EXP_TABLE[i - 4] ^
+                QRMath.EXP_TABLE[i - 5] ^
+                QRMath.EXP_TABLE[i - 6] ^
+                QRMath.EXP_TABLE[i - 8];
+            }
+            for (var i = 0; i < 255; i++) {
+              QRMath.LOG_TABLE[QRMath.EXP_TABLE[i]] = i;
+            }
+
+            module.exports = QRMath;
+          },
+          "./QRMode": function (module, exports, require) {
+            module.exports = {
+              MODE_NUMBER: 1 << 0,
+              MODE_ALPHA_NUM: 1 << 1,
+              MODE_8BIT_BYTE: 1 << 2,
+              MODE_KANJI: 1 << 3,
+            };
+          },
+          "./QRPolynomial": function (module, exports, require) {
+            var QRMath = require("./QRMath");
+
+            function QRPolynomial(num, shift) {
+              if (num.length === undefined) {
+                throw new Error(num.length + "/" + shift);
+              }
+
+              var offset = 0;
+
+              while (offset < num.length && num[offset] === 0) {
+                offset++;
+              }
+
+              this.num = new Array(num.length - offset + shift);
+              for (var i = 0; i < num.length - offset; i++) {
+                this.num[i] = num[i + offset];
+              }
+            }
+
+            QRPolynomial.prototype = {
+              get: function (index) {
+                return this.num[index];
+              },
+
+              getLength: function () {
+                return this.num.length;
+              },
+
+              multiply: function (e) {
+                var num = new Array(this.getLength() + e.getLength() - 1);
+
+                for (var i = 0; i < this.getLength(); i++) {
+                  for (var j = 0; j < e.getLength(); j++) {
+                    num[i + j] ^= QRMath.gexp(
+                      QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)),
+                    );
+                  }
+                }
+
+                return new QRPolynomial(num, 0);
+              },
+
+              mod: function (e) {
+                if (this.getLength() - e.getLength() < 0) {
+                  return this;
+                }
+
+                var ratio = QRMath.glog(this.get(0)) - QRMath.glog(e.get(0));
+
+                var num = new Array(this.getLength());
+
+                for (var i = 0; i < this.getLength(); i++) {
+                  num[i] = this.get(i);
+                }
+
+                for (var x = 0; x < e.getLength(); x++) {
+                  num[x] ^= QRMath.gexp(QRMath.glog(e.get(x)) + ratio);
+                }
+
+                // recursive call
+                return new QRPolynomial(num, 0).mod(e);
+              },
+            };
+
+            module.exports = QRPolynomial;
+          },
+          "./QRRSBlock": function (module, exports, require) {
+            var QRErrorCorrectLevel = require("./QRErrorCorrectLevel");
+
+            function QRRSBlock(totalCount, dataCount) {
+              this.totalCount = totalCount;
+              this.dataCount = dataCount;
+            }
+
+            QRRSBlock.RS_BLOCK_TABLE = [
+              // L
+              // M
+              // Q
+              // H
+
+              // 1
+              [1, 26, 19],
+              [1, 26, 16],
+              [1, 26, 13],
+              [1, 26, 9],
+
+              // 2
+              [1, 44, 34],
+              [1, 44, 28],
+              [1, 44, 22],
+              [1, 44, 16],
+
+              // 3
+              [1, 70, 55],
+              [1, 70, 44],
+              [2, 35, 17],
+              [2, 35, 13],
+
+              // 4
+              [1, 100, 80],
+              [2, 50, 32],
+              [2, 50, 24],
+              [4, 25, 9],
+
+              // 5
+              [1, 134, 108],
+              [2, 67, 43],
+              [2, 33, 15, 2, 34, 16],
+              [2, 33, 11, 2, 34, 12],
+
+              // 6
+              [2, 86, 68],
+              [4, 43, 27],
+              [4, 43, 19],
+              [4, 43, 15],
+
+              // 7
+              [2, 98, 78],
+              [4, 49, 31],
+              [2, 32, 14, 4, 33, 15],
+              [4, 39, 13, 1, 40, 14],
+
+              // 8
+              [2, 121, 97],
+              [2, 60, 38, 2, 61, 39],
+              [4, 40, 18, 2, 41, 19],
+              [4, 40, 14, 2, 41, 15],
+
+              // 9
+              [2, 146, 116],
+              [3, 58, 36, 2, 59, 37],
+              [4, 36, 16, 4, 37, 17],
+              [4, 36, 12, 4, 37, 13],
+
+              // 10
+              [2, 86, 68, 2, 87, 69],
+              [4, 69, 43, 1, 70, 44],
+              [6, 43, 19, 2, 44, 20],
+              [6, 43, 15, 2, 44, 16],
+
+              // 11
+              [4, 101, 81],
+              [1, 80, 50, 4, 81, 51],
+              [4, 50, 22, 4, 51, 23],
+              [3, 36, 12, 8, 37, 13],
+
+              // 12
+              [2, 116, 92, 2, 117, 93],
+              [6, 58, 36, 2, 59, 37],
+              [4, 46, 20, 6, 47, 21],
+              [7, 42, 14, 4, 43, 15],
+
+              // 13
+              [4, 133, 107],
+              [8, 59, 37, 1, 60, 38],
+              [8, 44, 20, 4, 45, 21],
+              [12, 33, 11, 4, 34, 12],
+
+              // 14
+              [3, 145, 115, 1, 146, 116],
+              [4, 64, 40, 5, 65, 41],
+              [11, 36, 16, 5, 37, 17],
+              [11, 36, 12, 5, 37, 13],
+
+              // 15
+              [5, 109, 87, 1, 110, 88],
+              [5, 65, 41, 5, 66, 42],
+              [5, 54, 24, 7, 55, 25],
+              [11, 36, 12],
+
+              // 16
+              [5, 122, 98, 1, 123, 99],
+              [7, 73, 45, 3, 74, 46],
+              [15, 43, 19, 2, 44, 20],
+              [3, 45, 15, 13, 46, 16],
+
+              // 17
+              [1, 135, 107, 5, 136, 108],
+              [10, 74, 46, 1, 75, 47],
+              [1, 50, 22, 15, 51, 23],
+              [2, 42, 14, 17, 43, 15],
+
+              // 18
+              [5, 150, 120, 1, 151, 121],
+              [9, 69, 43, 4, 70, 44],
+              [17, 50, 22, 1, 51, 23],
+              [2, 42, 14, 19, 43, 15],
+
+              // 19
+              [3, 141, 113, 4, 142, 114],
+              [3, 70, 44, 11, 71, 45],
+              [17, 47, 21, 4, 48, 22],
+              [9, 39, 13, 16, 40, 14],
+
+              // 20
+              [3, 135, 107, 5, 136, 108],
+              [3, 67, 41, 13, 68, 42],
+              [15, 54, 24, 5, 55, 25],
+              [15, 43, 15, 10, 44, 16],
+
+              // 21
+              [4, 144, 116, 4, 145, 117],
+              [17, 68, 42],
+              [17, 50, 22, 6, 51, 23],
+              [19, 46, 16, 6, 47, 17],
+
+              // 22
+              [2, 139, 111, 7, 140, 112],
+              [17, 74, 46],
+              [7, 54, 24, 16, 55, 25],
+              [34, 37, 13],
+
+              // 23
+              [4, 151, 121, 5, 152, 122],
+              [4, 75, 47, 14, 76, 48],
+              [11, 54, 24, 14, 55, 25],
+              [16, 45, 15, 14, 46, 16],
+
+              // 24
+              [6, 147, 117, 4, 148, 118],
+              [6, 73, 45, 14, 74, 46],
+              [11, 54, 24, 16, 55, 25],
+              [30, 46, 16, 2, 47, 17],
+
+              // 25
+              [8, 132, 106, 4, 133, 107],
+              [8, 75, 47, 13, 76, 48],
+              [7, 54, 24, 22, 55, 25],
+              [22, 45, 15, 13, 46, 16],
+
+              // 26
+              [10, 142, 114, 2, 143, 115],
+              [19, 74, 46, 4, 75, 47],
+              [28, 50, 22, 6, 51, 23],
+              [33, 46, 16, 4, 47, 17],
+
+              // 27
+              [8, 152, 122, 4, 153, 123],
+              [22, 73, 45, 3, 74, 46],
+              [8, 53, 23, 26, 54, 24],
+              [12, 45, 15, 28, 46, 16],
+
+              // 28
+              [3, 147, 117, 10, 148, 118],
+              [3, 73, 45, 23, 74, 46],
+              [4, 54, 24, 31, 55, 25],
+              [11, 45, 15, 31, 46, 16],
+
+              // 29
+              [7, 146, 116, 7, 147, 117],
+              [21, 73, 45, 7, 74, 46],
+              [1, 53, 23, 37, 54, 24],
+              [19, 45, 15, 26, 46, 16],
+
+              // 30
+              [5, 145, 115, 10, 146, 116],
+              [19, 75, 47, 10, 76, 48],
+              [15, 54, 24, 25, 55, 25],
+              [23, 45, 15, 25, 46, 16],
+
+              // 31
+              [13, 145, 115, 3, 146, 116],
+              [2, 74, 46, 29, 75, 47],
+              [42, 54, 24, 1, 55, 25],
+              [23, 45, 15, 28, 46, 16],
+
+              // 32
+              [17, 145, 115],
+              [10, 74, 46, 23, 75, 47],
+              [10, 54, 24, 35, 55, 25],
+              [19, 45, 15, 35, 46, 16],
+
+              // 33
+              [17, 145, 115, 1, 146, 116],
+              [14, 74, 46, 21, 75, 47],
+              [29, 54, 24, 19, 55, 25],
+              [11, 45, 15, 46, 46, 16],
+
+              // 34
+              [13, 145, 115, 6, 146, 116],
+              [14, 74, 46, 23, 75, 47],
+              [44, 54, 24, 7, 55, 25],
+              [59, 46, 16, 1, 47, 17],
+
+              // 35
+              [12, 151, 121, 7, 152, 122],
+              [12, 75, 47, 26, 76, 48],
+              [39, 54, 24, 14, 55, 25],
+              [22, 45, 15, 41, 46, 16],
+
+              // 36
+              [6, 151, 121, 14, 152, 122],
+              [6, 75, 47, 34, 76, 48],
+              [46, 54, 24, 10, 55, 25],
+              [2, 45, 15, 64, 46, 16],
+
+              // 37
+              [17, 152, 122, 4, 153, 123],
+              [29, 74, 46, 14, 75, 47],
+              [49, 54, 24, 10, 55, 25],
+              [24, 45, 15, 46, 46, 16],
+
+              // 38
+              [4, 152, 122, 18, 153, 123],
+              [13, 74, 46, 32, 75, 47],
+              [48, 54, 24, 14, 55, 25],
+              [42, 45, 15, 32, 46, 16],
+
+              // 39
+              [20, 147, 117, 4, 148, 118],
+              [40, 75, 47, 7, 76, 48],
+              [43, 54, 24, 22, 55, 25],
+              [10, 45, 15, 67, 46, 16],
+
+              // 40
+              [19, 148, 118, 6, 149, 119],
+              [18, 75, 47, 31, 76, 48],
+              [34, 54, 24, 34, 55, 25],
+              [20, 45, 15, 61, 46, 16],
+            ];
+
+            QRRSBlock.getRSBlocks = function (typeNumber, errorCorrectLevel) {
+              var rsBlock = QRRSBlock.getRsBlockTable(
+                typeNumber,
+                errorCorrectLevel,
+              );
+
+              if (rsBlock === undefined) {
+                throw new Error(
+                  "bad rs block @ typeNumber:" +
+                    typeNumber +
+                    "/errorCorrectLevel:" +
+                    errorCorrectLevel,
+                );
+              }
+
+              var length = rsBlock.length / 3;
+
+              var list = [];
+
+              for (var i = 0; i < length; i++) {
+                var count = rsBlock[i * 3 + 0];
+                var totalCount = rsBlock[i * 3 + 1];
+                var dataCount = rsBlock[i * 3 + 2];
+
+                for (var j = 0; j < count; j++) {
+                  list.push(new QRRSBlock(totalCount, dataCount));
+                }
+              }
+
+              return list;
+            };
+
+            QRRSBlock.getRsBlockTable = function (
+              typeNumber,
+              errorCorrectLevel,
+            ) {
+              switch (errorCorrectLevel) {
+                case QRErrorCorrectLevel.L:
+                  return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+                case QRErrorCorrectLevel.M:
+                  return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+                case QRErrorCorrectLevel.Q:
+                  return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+                case QRErrorCorrectLevel.H:
+                  return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+                default:
+                  return undefined;
+              }
+            };
+
+            module.exports = QRRSBlock;
+          },
+          "./QRUtil": function (module, exports, require) {
+            var QRMode = require("./QRMode");
+            var QRPolynomial = require("./QRPolynomial");
+            var QRMath = require("./QRMath");
+            var QRMaskPattern = require("./QRMaskPattern");
+
+            var QRUtil = {
+              PATTERN_POSITION_TABLE: [
+                [],
+                [6, 18],
+                [6, 22],
+                [6, 26],
+                [6, 30],
+                [6, 34],
+                [6, 22, 38],
+                [6, 24, 42],
+                [6, 26, 46],
+                [6, 28, 50],
+                [6, 30, 54],
+                [6, 32, 58],
+                [6, 34, 62],
+                [6, 26, 46, 66],
+                [6, 26, 48, 70],
+                [6, 26, 50, 74],
+                [6, 30, 54, 78],
+                [6, 30, 56, 82],
+                [6, 30, 58, 86],
+                [6, 34, 62, 90],
+                [6, 28, 50, 72, 94],
+                [6, 26, 50, 74, 98],
+                [6, 30, 54, 78, 102],
+                [6, 28, 54, 80, 106],
+                [6, 32, 58, 84, 110],
+                [6, 30, 58, 86, 114],
+                [6, 34, 62, 90, 118],
+                [6, 26, 50, 74, 98, 122],
+                [6, 30, 54, 78, 102, 126],
+                [6, 26, 52, 78, 104, 130],
+                [6, 30, 56, 82, 108, 134],
+                [6, 34, 60, 86, 112, 138],
+                [6, 30, 58, 86, 114, 142],
+                [6, 34, 62, 90, 118, 146],
+                [6, 30, 54, 78, 102, 126, 150],
+                [6, 24, 50, 76, 102, 128, 154],
+                [6, 28, 54, 80, 106, 132, 158],
+                [6, 32, 58, 84, 110, 136, 162],
+                [6, 26, 54, 82, 110, 138, 166],
+                [6, 30, 58, 86, 114, 142, 170],
+              ],
+
+              G15:
+                (1 << 10) |
+                (1 << 8) |
+                (1 << 5) |
+                (1 << 4) |
+                (1 << 2) |
+                (1 << 1) |
+                (1 << 0),
+              G18:
+                (1 << 12) |
+                (1 << 11) |
+                (1 << 10) |
+                (1 << 9) |
+                (1 << 8) |
+                (1 << 5) |
+                (1 << 2) |
+                (1 << 0),
+              G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
+
+              getBCHTypeInfo: function (data) {
+                var d = data << 10;
+                while (
+                  QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >=
+                  0
+                ) {
+                  d ^=
+                    QRUtil.G15 <<
+                    (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15));
+                }
+                return ((data << 10) | d) ^ QRUtil.G15_MASK;
+              },
+
+              getBCHTypeNumber: function (data) {
+                var d = data << 12;
+                while (
+                  QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >=
+                  0
+                ) {
+                  d ^=
+                    QRUtil.G18 <<
+                    (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18));
+                }
+                return (data << 12) | d;
+              },
+
+              getBCHDigit: function (data) {
+                var digit = 0;
+
+                while (data !== 0) {
+                  digit++;
+                  data >>>= 1;
+                }
+
+                return digit;
+              },
+
+              getPatternPosition: function (typeNumber) {
+                return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+              },
+
+              getMask: function (maskPattern, i, j) {
+                switch (maskPattern) {
+                  case QRMaskPattern.PATTERN000:
+                    return (i + j) % 2 === 0;
+                  case QRMaskPattern.PATTERN001:
+                    return i % 2 === 0;
+                  case QRMaskPattern.PATTERN010:
+                    return j % 3 === 0;
+                  case QRMaskPattern.PATTERN011:
+                    return (i + j) % 3 === 0;
+                  case QRMaskPattern.PATTERN100:
+                    return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+                  case QRMaskPattern.PATTERN101:
+                    return ((i * j) % 2) + ((i * j) % 3) === 0;
+                  case QRMaskPattern.PATTERN110:
+                    return (((i * j) % 2) + ((i * j) % 3)) % 2 === 0;
+                  case QRMaskPattern.PATTERN111:
+                    return (((i * j) % 3) + ((i + j) % 2)) % 2 === 0;
+
+                  default:
+                    throw new Error("bad maskPattern:" + maskPattern);
+                }
+              },
+
+              getErrorCorrectPolynomial: function (errorCorrectLength) {
+                var a = new QRPolynomial([1], 0);
+
+                for (var i = 0; i < errorCorrectLength; i++) {
+                  a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0));
+                }
+
+                return a;
+              },
+
+              getLengthInBits: function (mode, type) {
+                if (1 <= type && type < 10) {
+                  // 1 - 9
+
+                  switch (mode) {
+                    case QRMode.MODE_NUMBER:
+                      return 10;
+                    case QRMode.MODE_ALPHA_NUM:
+                      return 9;
+                    case QRMode.MODE_8BIT_BYTE:
+                      return 8;
+                    case QRMode.MODE_KANJI:
+                      return 8;
+                    default:
+                      throw new Error("mode:" + mode);
+                  }
+                } else if (type < 27) {
+                  // 10 - 26
+
+                  switch (mode) {
+                    case QRMode.MODE_NUMBER:
+                      return 12;
+                    case QRMode.MODE_ALPHA_NUM:
+                      return 11;
+                    case QRMode.MODE_8BIT_BYTE:
+                      return 16;
+                    case QRMode.MODE_KANJI:
+                      return 10;
+                    default:
+                      throw new Error("mode:" + mode);
+                  }
+                } else if (type < 41) {
+                  // 27 - 40
+
+                  switch (mode) {
+                    case QRMode.MODE_NUMBER:
+                      return 14;
+                    case QRMode.MODE_ALPHA_NUM:
+                      return 13;
+                    case QRMode.MODE_8BIT_BYTE:
+                      return 16;
+                    case QRMode.MODE_KANJI:
+                      return 12;
+                    default:
+                      throw new Error("mode:" + mode);
+                  }
+                } else {
+                  throw new Error("type:" + type);
+                }
+              },
+
+              getLostPoint: function (qrCode) {
+                var moduleCount = qrCode.getModuleCount();
+                var lostPoint = 0;
+                var row = 0;
+                var col = 0;
+
+                // LEVEL1
+
+                for (row = 0; row < moduleCount; row++) {
+                  for (col = 0; col < moduleCount; col++) {
+                    var sameCount = 0;
+                    var dark = qrCode.isDark(row, col);
+
+                    for (var r = -1; r <= 1; r++) {
+                      if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                      }
+
+                      for (var c = -1; c <= 1; c++) {
+                        if (col + c < 0 || moduleCount <= col + c) {
+                          continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                          continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c)) {
+                          sameCount++;
+                        }
+                      }
+                    }
+
+                    if (sameCount > 5) {
+                      lostPoint += 3 + sameCount - 5;
+                    }
+                  }
+                }
+
+                // LEVEL2
+
+                for (row = 0; row < moduleCount - 1; row++) {
+                  for (col = 0; col < moduleCount - 1; col++) {
+                    var count = 0;
+                    if (qrCode.isDark(row, col)) count++;
+                    if (qrCode.isDark(row + 1, col)) count++;
+                    if (qrCode.isDark(row, col + 1)) count++;
+                    if (qrCode.isDark(row + 1, col + 1)) count++;
+                    if (count === 0 || count === 4) {
+                      lostPoint += 3;
+                    }
+                  }
+                }
+
+                // LEVEL3
+
+                for (row = 0; row < moduleCount; row++) {
+                  for (col = 0; col < moduleCount - 6; col++) {
+                    if (
+                      qrCode.isDark(row, col) &&
+                      !qrCode.isDark(row, col + 1) &&
+                      qrCode.isDark(row, col + 2) &&
+                      qrCode.isDark(row, col + 3) &&
+                      qrCode.isDark(row, col + 4) &&
+                      !qrCode.isDark(row, col + 5) &&
+                      qrCode.isDark(row, col + 6)
+                    ) {
+                      lostPoint += 40;
+                    }
+                  }
+                }
+
+                for (col = 0; col < moduleCount; col++) {
+                  for (row = 0; row < moduleCount - 6; row++) {
+                    if (
+                      qrCode.isDark(row, col) &&
+                      !qrCode.isDark(row + 1, col) &&
+                      qrCode.isDark(row + 2, col) &&
+                      qrCode.isDark(row + 3, col) &&
+                      qrCode.isDark(row + 4, col) &&
+                      !qrCode.isDark(row + 5, col) &&
+                      qrCode.isDark(row + 6, col)
+                    ) {
+                      lostPoint += 40;
+                    }
+                  }
+                }
+
+                // LEVEL4
+
+                var darkCount = 0;
+
+                for (col = 0; col < moduleCount; col++) {
+                  for (row = 0; row < moduleCount; row++) {
+                    if (qrCode.isDark(row, col)) {
+                      darkCount++;
+                    }
+                  }
+                }
+
+                var ratio =
+                  Math.abs((100 * darkCount) / moduleCount / moduleCount - 50) /
+                  5;
+                lostPoint += ratio * 10;
+
+                return lostPoint;
+              },
+            };
+
+            module.exports = QRUtil;
+          },
+          "./index": function (module, exports, require) {
+            //---------------------------------------------------------------------
+            // QRCode for JavaScript
+            //
+            // Copyright (c) 2009 Kazuhiko Arase
+            //
+            // URL: http://www.d-project.com/
+            //
+            // Licensed under the MIT license:
+            //   http://www.opensource.org/licenses/mit-license.php
+            //
+            // The word "QR Code" is registered trademark of
+            // DENSO WAVE INCORPORATED
+            //   http://www.denso-wave.com/qrcode/faqpatent-e.html
+            //
+            //---------------------------------------------------------------------
+            // Modified to work in node for this project (and some refactoring)
+            //---------------------------------------------------------------------
+
+            var QR8bitByte = require("./QR8bitByte");
+            var QRUtil = require("./QRUtil");
+            var QRPolynomial = require("./QRPolynomial");
+            var QRRSBlock = require("./QRRSBlock");
+            var QRBitBuffer = require("./QRBitBuffer");
+
+            function QRCode(typeNumber, errorCorrectLevel) {
+              this.typeNumber = typeNumber;
+              this.errorCorrectLevel = errorCorrectLevel;
+              this.modules = null;
+              this.moduleCount = 0;
+              this.dataCache = null;
+              this.dataList = [];
+            }
+
+            QRCode.prototype = {
+              addData: function (data) {
+                var newData = new QR8bitByte(data);
+                this.dataList.push(newData);
+                this.dataCache = null;
+              },
+
+              isDark: function (row, col) {
+                if (
+                  row < 0 ||
+                  this.moduleCount <= row ||
+                  col < 0 ||
+                  this.moduleCount <= col
+                ) {
+                  throw new Error(row + "," + col);
+                }
+                return this.modules[row][col];
+              },
+
+              getModuleCount: function () {
+                return this.moduleCount;
+              },
+
+              make: function () {
+                // Calculate automatically typeNumber if provided is < 1
+                if (this.typeNumber < 1) {
+                  var typeNumber = 1;
+                  for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+                    var rsBlocks = QRRSBlock.getRSBlocks(
+                      typeNumber,
+                      this.errorCorrectLevel,
+                    );
+
+                    var buffer = new QRBitBuffer();
+                    var totalDataCount = 0;
+                    for (var i = 0; i < rsBlocks.length; i++) {
+                      totalDataCount += rsBlocks[i].dataCount;
+                    }
+
+                    for (var x = 0; x < this.dataList.length; x++) {
+                      var data = this.dataList[x];
+                      buffer.put(data.mode, 4);
+                      buffer.put(
+                        data.getLength(),
+                        QRUtil.getLengthInBits(data.mode, typeNumber),
+                      );
+                      data.write(buffer);
+                    }
+                    if (buffer.getLengthInBits() <= totalDataCount * 8) break;
+                  }
+                  this.typeNumber = typeNumber;
+                }
+                this.makeImpl(false, this.getBestMaskPattern());
+              },
+
+              makeImpl: function (test, maskPattern) {
+                this.moduleCount = this.typeNumber * 4 + 17;
+                this.modules = new Array(this.moduleCount);
+
+                for (var row = 0; row < this.moduleCount; row++) {
+                  this.modules[row] = new Array(this.moduleCount);
+
+                  for (var col = 0; col < this.moduleCount; col++) {
+                    this.modules[row][col] = null; //(col + row) % 3;
+                  }
+                }
+
+                this.setupPositionProbePattern(0, 0);
+                this.setupPositionProbePattern(this.moduleCount - 7, 0);
+                this.setupPositionProbePattern(0, this.moduleCount - 7);
+                this.setupPositionAdjustPattern();
+                this.setupTimingPattern();
+                this.setupTypeInfo(test, maskPattern);
+
+                if (this.typeNumber >= 7) {
+                  this.setupTypeNumber(test);
+                }
+
+                if (this.dataCache === null) {
+                  this.dataCache = QRCode.createData(
+                    this.typeNumber,
+                    this.errorCorrectLevel,
+                    this.dataList,
+                  );
+                }
+
+                this.mapData(this.dataCache, maskPattern);
+              },
+
+              setupPositionProbePattern: function (row, col) {
+                for (var r = -1; r <= 7; r++) {
+                  if (row + r <= -1 || this.moduleCount <= row + r) continue;
+
+                  for (var c = -1; c <= 7; c++) {
+                    if (col + c <= -1 || this.moduleCount <= col + c) continue;
+
+                    if (
+                      (0 <= r && r <= 6 && (c === 0 || c === 6)) ||
+                      (0 <= c && c <= 6 && (r === 0 || r === 6)) ||
+                      (2 <= r && r <= 4 && 2 <= c && c <= 4)
+                    ) {
+                      this.modules[row + r][col + c] = true;
+                    } else {
+                      this.modules[row + r][col + c] = false;
+                    }
+                  }
+                }
+              },
+
+              getBestMaskPattern: function () {
+                var minLostPoint = 0;
+                var pattern = 0;
+
+                for (var i = 0; i < 8; i++) {
+                  this.makeImpl(true, i);
+
+                  var lostPoint = QRUtil.getLostPoint(this);
+
+                  if (i === 0 || minLostPoint > lostPoint) {
+                    minLostPoint = lostPoint;
+                    pattern = i;
+                  }
+                }
+
+                return pattern;
+              },
+
+              createMovieClip: function (target_mc, instance_name, depth) {
+                var qr_mc = target_mc.createEmptyMovieClip(
+                  instance_name,
+                  depth,
+                );
+                var cs = 1;
+
+                this.make();
+
+                for (var row = 0; row < this.modules.length; row++) {
+                  var y = row * cs;
+
+                  for (var col = 0; col < this.modules[row].length; col++) {
+                    var x = col * cs;
+                    var dark = this.modules[row][col];
+
+                    if (dark) {
+                      qr_mc.beginFill(0, 100);
+                      qr_mc.moveTo(x, y);
+                      qr_mc.lineTo(x + cs, y);
+                      qr_mc.lineTo(x + cs, y + cs);
+                      qr_mc.lineTo(x, y + cs);
+                      qr_mc.endFill();
+                    }
+                  }
+                }
+
+                return qr_mc;
+              },
+
+              setupTimingPattern: function () {
+                for (var r = 8; r < this.moduleCount - 8; r++) {
+                  if (this.modules[r][6] !== null) {
+                    continue;
+                  }
+                  this.modules[r][6] = r % 2 === 0;
+                }
+
+                for (var c = 8; c < this.moduleCount - 8; c++) {
+                  if (this.modules[6][c] !== null) {
+                    continue;
+                  }
+                  this.modules[6][c] = c % 2 === 0;
+                }
+              },
+
+              setupPositionAdjustPattern: function () {
+                var pos = QRUtil.getPatternPosition(this.typeNumber);
+
+                for (var i = 0; i < pos.length; i++) {
+                  for (var j = 0; j < pos.length; j++) {
+                    var row = pos[i];
+                    var col = pos[j];
+
+                    if (this.modules[row][col] !== null) {
+                      continue;
+                    }
+
+                    for (var r = -2; r <= 2; r++) {
+                      for (var c = -2; c <= 2; c++) {
+                        if (
+                          Math.abs(r) === 2 ||
+                          Math.abs(c) === 2 ||
+                          (r === 0 && c === 0)
+                        ) {
+                          this.modules[row + r][col + c] = true;
+                        } else {
+                          this.modules[row + r][col + c] = false;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+
+              setupTypeNumber: function (test) {
+                var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+                var mod;
+
+                for (var i = 0; i < 18; i++) {
+                  mod = !test && ((bits >> i) & 1) === 1;
+                  this.modules[Math.floor(i / 3)][
+                    (i % 3) + this.moduleCount - 8 - 3
+                  ] = mod;
+                }
+
+                for (var x = 0; x < 18; x++) {
+                  mod = !test && ((bits >> x) & 1) === 1;
+                  this.modules[(x % 3) + this.moduleCount - 8 - 3][
+                    Math.floor(x / 3)
+                  ] = mod;
+                }
+              },
+
+              setupTypeInfo: function (test, maskPattern) {
+                var data = (this.errorCorrectLevel << 3) | maskPattern;
+                var bits = QRUtil.getBCHTypeInfo(data);
+                var mod;
+
+                // vertical
+                for (var v = 0; v < 15; v++) {
+                  mod = !test && ((bits >> v) & 1) === 1;
+
+                  if (v < 6) {
+                    this.modules[v][8] = mod;
+                  } else if (v < 8) {
+                    this.modules[v + 1][8] = mod;
+                  } else {
+                    this.modules[this.moduleCount - 15 + v][8] = mod;
+                  }
+                }
+
+                // horizontal
+                for (var h = 0; h < 15; h++) {
+                  mod = !test && ((bits >> h) & 1) === 1;
+
+                  if (h < 8) {
+                    this.modules[8][this.moduleCount - h - 1] = mod;
+                  } else if (h < 9) {
+                    this.modules[8][15 - h - 1 + 1] = mod;
+                  } else {
+                    this.modules[8][15 - h - 1] = mod;
+                  }
+                }
+
+                // fixed module
+                this.modules[this.moduleCount - 8][8] = !test;
+              },
+
+              mapData: function (data, maskPattern) {
+                var inc = -1;
+                var row = this.moduleCount - 1;
+                var bitIndex = 7;
+                var byteIndex = 0;
+
+                for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+                  if (col === 6) col--;
+
+                  while (true) {
+                    for (var c = 0; c < 2; c++) {
+                      if (this.modules[row][col - c] === null) {
+                        var dark = false;
+
+                        if (byteIndex < data.length) {
+                          dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
+                        }
+
+                        var mask = QRUtil.getMask(maskPattern, row, col - c);
+
+                        if (mask) {
+                          dark = !dark;
+                        }
+
+                        this.modules[row][col - c] = dark;
+                        bitIndex--;
+
+                        if (bitIndex === -1) {
+                          byteIndex++;
+                          bitIndex = 7;
+                        }
+                      }
+                    }
+
+                    row += inc;
+
+                    if (row < 0 || this.moduleCount <= row) {
+                      row -= inc;
+                      inc = -inc;
+                      break;
+                    }
+                  }
+                }
+              },
+            };
+
+            QRCode.PAD0 = 0xec;
+            QRCode.PAD1 = 0x11;
+
+            QRCode.createData = function (
+              typeNumber,
+              errorCorrectLevel,
+              dataList,
+            ) {
+              var rsBlocks = QRRSBlock.getRSBlocks(
+                typeNumber,
+                errorCorrectLevel,
+              );
+
+              var buffer = new QRBitBuffer();
+
+              for (var i = 0; i < dataList.length; i++) {
+                var data = dataList[i];
+                buffer.put(data.mode, 4);
+                buffer.put(
+                  data.getLength(),
+                  QRUtil.getLengthInBits(data.mode, typeNumber),
+                );
+                data.write(buffer);
+              }
+
+              // calc num max data.
+              var totalDataCount = 0;
+              for (var x = 0; x < rsBlocks.length; x++) {
+                totalDataCount += rsBlocks[x].dataCount;
+              }
+
+              if (buffer.getLengthInBits() > totalDataCount * 8) {
+                throw new Error(
+                  "code length overflow. (" +
+                    buffer.getLengthInBits() +
+                    ">" +
+                    totalDataCount * 8 +
+                    ")",
+                );
+              }
+
+              // end code
+              if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+                buffer.put(0, 4);
+              }
+
+              // padding
+              while (buffer.getLengthInBits() % 8 !== 0) {
+                buffer.putBit(false);
+              }
+
+              // padding
+              while (true) {
+                if (buffer.getLengthInBits() >= totalDataCount * 8) {
+                  break;
+                }
+                buffer.put(QRCode.PAD0, 8);
+
+                if (buffer.getLengthInBits() >= totalDataCount * 8) {
+                  break;
+                }
+                buffer.put(QRCode.PAD1, 8);
+              }
+
+              return QRCode.createBytes(buffer, rsBlocks);
+            };
+
+            QRCode.createBytes = function (buffer, rsBlocks) {
+              var offset = 0;
+
+              var maxDcCount = 0;
+              var maxEcCount = 0;
+
+              var dcdata = new Array(rsBlocks.length);
+              var ecdata = new Array(rsBlocks.length);
+
+              for (var r = 0; r < rsBlocks.length; r++) {
+                var dcCount = rsBlocks[r].dataCount;
+                var ecCount = rsBlocks[r].totalCount - dcCount;
+
+                maxDcCount = Math.max(maxDcCount, dcCount);
+                maxEcCount = Math.max(maxEcCount, ecCount);
+
+                dcdata[r] = new Array(dcCount);
+
+                for (var i = 0; i < dcdata[r].length; i++) {
+                  dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+                }
+                offset += dcCount;
+
+                var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+                var rawPoly = new QRPolynomial(
+                  dcdata[r],
+                  rsPoly.getLength() - 1,
+                );
+
+                var modPoly = rawPoly.mod(rsPoly);
+                ecdata[r] = new Array(rsPoly.getLength() - 1);
+                for (var x = 0; x < ecdata[r].length; x++) {
+                  var modIndex = x + modPoly.getLength() - ecdata[r].length;
+                  ecdata[r][x] = modIndex >= 0 ? modPoly.get(modIndex) : 0;
+                }
+              }
+
+              var totalCodeCount = 0;
+              for (var y = 0; y < rsBlocks.length; y++) {
+                totalCodeCount += rsBlocks[y].totalCount;
+              }
+
+              var data = new Array(totalCodeCount);
+              var index = 0;
+
+              for (var z = 0; z < maxDcCount; z++) {
+                for (var s = 0; s < rsBlocks.length; s++) {
+                  if (z < dcdata[s].length) {
+                    data[index++] = dcdata[s][z];
+                  }
+                }
+              }
+
+              for (var xx = 0; xx < maxEcCount; xx++) {
+                for (var t = 0; t < rsBlocks.length; t++) {
+                  if (xx < ecdata[t].length) {
+                    data[index++] = ecdata[t][xx];
+                  }
+                }
+              }
+
+              return data;
+            };
+
+            module.exports = QRCode;
+          },
+        };
+        const cache = {};
+        function require(n) {
+          if (!cache[n]) {
+            const m = (cache[n] = { exports: {} });
+            modules[n](m, m.exports, require);
+          }
+          return cache[n].exports;
+        }
+        return require("./index");
+      })();
+
+      // Pix BR Code estático: telefone em formato internacional, valor e CRC16-CCITT.
+      const pixTLV = (id, v) => id + String(v.length).padStart(2, "0") + v;
+      function pixCRC(s) {
+        let c = 65535;
+        for (const ch of s) {
+          c ^= ch.charCodeAt(0) << 8;
+          for (let i = 0; i < 8; i++)
+            c = ((c << 1) ^ (c & 32768 ? 4129 : 0)) & 65535;
+        }
+        return c.toString(16).toUpperCase().padStart(4, "0");
+      }
+      function pixPayload(value, id) {
+        const n = Number(value);
+        if (!Number.isFinite(n) || n < 0.01 || n > 999999999.99)
+          throw Error("Informe um valor positivo válido.");
+        const t = pixTLV;
+        const ref =
+          String(id || "")
+            .replace(/[^a-zA-Z0-9]/g, "")
+            .slice(0, 25) || "***";
+        const s =
+          t("00", "01") +
+          t("26", t("00", "br.gov.bcb.pix") + t("01", "+5553997073648")) +
+          t("52", "0000") +
+          t("53", "986") +
+          t("54", n.toFixed(2)) +
+          t("58", "BR") +
+          t("59", "DURAND TECH SYSTEN") +
+          t("60", "PELOTAS") +
+          t("62", t("05", ref)) +
+          "6304";
+        return s + pixCRC(s);
+      }
+      function pixDraw(value, id) {
+        try {
+          const qr = new DurandQR(-1, 0);
+          qr.addData(pixPayload(value, id));
+          qr.make();
+          const n = qr.getModuleCount(),
+            scale = 8,
+            c = $("pixCanvas");
+          c.width = c.height = (n + 8) * scale;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = "#000";
+          for (let r = 0; r < n; r++)
+            for (let k = 0; k < n; k++)
+              if (qr.isDark(r, k))
+                ctx.fillRect((k + 4) * scale, (r + 4) * scale, scale, scale);
+          $("pixValue").textContent = money(value);
+          $("pixDialog").showModal();
+        } catch (e) {
+          alert(e.message);
+        }
+      }
+      function pixRecord(id) {
+        const x = db[tab].find((y) => y.id === id);
+        if (!x || ["Recebido", "Cancelado", "Recusado"].includes(x.status))
+          return;
+        pixDraw(x.valor, x.id);
+      }
+      function pixDownload() {
+        const a = document.createElement("a");
+        a.download = "durand-pix.png";
+        a.href = $("pixCanvas").toDataURL("image/png");
+        a.click();
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Dados locais e configuração dos módulos.
+      const services = [
+        ["Sites e Landing Pages", 990],
+        ["Sistemas sob medida", 3500],
+        ["Automações e Python", 3800],
+        ["Aplicativos Android", 3800],
+        ["Suporte e manutenção", 150],
+      ];
+      const money = (n) =>
+        Number(n || 0).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const $ = (id) => document.getElementById(id);
+      const config = {
+        pagamentos: [
+          ["nome", "Cobrança"],
+          ["cliente", "Cliente"],
+          ["valor", "Valor", "number"],
+          ["prazo", "Vencimento", "date"],
+          ["status", "Status", ["Pendente", "Recebido", "Cancelado"]],
+          ["link", "Link de pagamento HTTPS"],
+        ],
+        mensagens: [
+          ["nome", "Assunto"],
+          ["cliente", "E-mail do cliente"],
+          ["descricao", "Mensagem"],
+          ["status", "Origem", ["Equipe", "Cliente"]],
+        ],
+        auditoria: [
+          ["nome", "Evento"],
+          ["cliente", "Operador"],
+          ["descricao", "Detalhes"],
+          ["prazo", "Data"],
+        ],
+        crm: [
+          ["nome", "Oportunidade"],
+          ["cliente", "Cliente"],
+          ["valor", "Valor", "number"],
+          [
+            "status",
+            "Etapa",
+            ["Novo", "Contato", "Proposta", "Negociação", "Ganho", "Perdido"],
+          ],
+        ],
+        contratos: [
+          ["nome", "Contrato"],
+          ["cliente", "Cliente"],
+          ["descricao", "Objeto e condições"],
+          ["valor", "Valor", "number"],
+          ["prazo", "Vencimento", "date"],
+          [
+            "status",
+            "Status",
+            ["Rascunho", "Enviado", "Aceito externamente", "Encerrado"],
+          ],
+        ],
+        licencas: [
+          ["nome", "Software"],
+          ["cliente", "Cliente"],
+          ["serial", "Referência da licença"],
+          ["prazo", "Validade", "date"],
+          ["status", "Status", ["Ativa", "Suspensa", "Expirada"]],
+        ],
+        chamados: [
+          ["nome", "Assunto"],
+          ["cliente", "Cliente"],
+          ["descricao", "Descrição"],
+          ["prioridade", "Prioridade", ["Normal", "Alta", "Urgente"]],
+          ["status", "Status", ["Aberto", "Em atendimento", "Resolvido"]],
+        ],
+        assinaturas: [
+          ["nome", "Plano"],
+          ["cliente", "Cliente"],
+          ["valor", "Mensalidade", "number"],
+          ["prazo", "Próximo vencimento", "date"],
+          ["status", "Status", ["Ativa", "Pendente", "Cancelada"]],
+        ],
+        clientes: [
+          ["nome", "Nome"],
+          ["contato", "Contato"],
+          ["empresa", "Empresa"],
+        ],
+        orcamentos: [
+          ["nome", "Cliente"],
+          ["contato", "Contato"],
+          ["servico", "Serviço"],
+          ["descricao", "Descrição"],
+          ["valor", "Valor", "number"],
+          ["status", "Status", ["Pendente", "Enviado", "Aceito", "Recusado"]],
+        ],
+        projetos: [
+          ["nome", "Projeto"],
+          ["cliente", "Cliente"],
+          ["prazo", "Prazo", "date"],
+          ["status", "Status", ["Planejado", "Em andamento", "Concluído"]],
+        ],
+        financeiro: [
+          ["nome", "Descrição"],
+          ["valor", "Valor", "number"],
+          ["tipo", "Tipo", ["Entrada", "Saída"]],
+          ["data", "Data", "date"],
+        ],
+        tarefas: [
+          ["nome", "Tarefa"],
+          ["prazo", "Prazo", "date"],
+          ["status", "Status", ["Pendente", "Em andamento", "Concluído"]],
+        ],
+      };
+      let db = {};
+      try {
+        db = JSON.parse(localStorage.getItem("durandHubV1")) || {};
+      } catch {}
+      for (const k in config) if (!Array.isArray(db[k])) db[k] = [];
+      let tab = "dashboard",
+        editing = null;
+      function save() {
+        if (tab !== "auditoria")
+          db.auditoria.push({
+            id: uid(),
+            nome: "Alteração",
+            cliente: "Administrador",
+            descricao: tab,
+            prazo: new Date().toISOString(),
+          });
+        if (cloud) {
+          queueSync();
+          return true;
+        }
+        try {
+          localStorage.setItem("durandHubV1", JSON.stringify(db));
+          return true;
+        } catch (e) {
+          alert("Não foi possível salvar no navegador. Exporte um backup.");
+          return false;
+        }
+      }
+      const uid = () =>
+        Date.now().toString(36) + Math.random().toString(36).slice(2);
+      $("services").innerHTML = services
+        .map(
+          ([n, v]) =>
+            `<article class="glass"><span class="accent">◈</span><h3>${n}</h3><p>A partir de</p><div class="metric">${money(v)}</div>${n.startsWith("Suporte") ? "<small>Mensal · R$ 89,90/hora · R$ 100 por atendimento</small>" : ""}<p><a href="#contato" onclick="$('serviceSelect').value='${n}'">Solicitar →</a></p></article>`,
+        )
+        .join("");
+      $("serviceSelect").innerHTML = services
+        .map(([n]) => `<option>${n}</option>`)
+        .join("");
+      $("lead").onsubmit = async (e) => {
+        e.preventDefault();
+        if (cloud) {
+          const data = Object.fromEntries(new FormData(e.target));
+          const { error } = await cloud.rpc("submit_lead", { payload: data });
+          $("leadmsg").textContent = error
+            ? "Falha no envio: " + error.message
+            : "Solicitação enviada com sucesso.";
+          if (!error) e.target.reset();
+          return;
+        }
+        db.orcamentos.push({
+          ...Object.fromEntries(new FormData(e.target)),
+          id: uid(),
+          valor: 0,
+          status: "Pendente",
+        });
+        if (save()) {
+          $("leadmsg").textContent =
+            "Solicitação registrada neste navegador. Nenhum envio externo foi realizado.";
+          e.target.reset();
+        }
+      };
+      function site() {
+        $("portal").hidden = true;
+        $("assistant").hidden = false;
+        $("site").hidden = false;
+        $("admin").hidden = true;
+      }
+      function openAdmin() {
+        $("portal").hidden = true;
+        $("assistant").hidden = true;
+        $("site").hidden = true;
+        $("admin").hidden = false;
+        window.scrollTo(0, 0);
+        render();
+      }
+      function render() {
+        const names = {
+          dashboard: "Visão geral",
+          pagamentos: "Cobranças",
+          mensagens: "Mensagens",
+          auditoria: "Auditoria",
+          crm: "CRM Kanban",
+          contratos: "Contratos",
+          licencas: "Licenças",
+          chamados: "Suporte",
+          assinaturas: "Assinaturas",
+          relatorios: "Relatórios",
+          dashboard: "Visão geral",
+          clientes: "Clientes",
+          orcamentos: "Orçamentos",
+          projetos: "Projetos",
+          financeiro: "Financeiro",
+          tarefas: "Tarefas",
+          backup: "Backup",
+          notificacoes: "Notificações",
+        };
+        $("side").innerHTML = Object.entries(names)
+          .map(
+            ([k, n]) =>
+              `<button class="${tab === k ? "active" : ""}" onclick="tab='${k}';render()">${n}</button>`,
+          )
+          .join("");
+        let p = $("panel");
+        if (tab === "auditoria") {
+          p.innerHTML =
+            "<div class=glass><h3>Histórico local de alterações</h3><p>Registro informativo, não inviolável.</p>" +
+            db.auditoria
+              .slice()
+              .reverse()
+              .map(
+                (x) =>
+                  "<p>" +
+                  esc(x.prazo) +
+                  " · " +
+                  esc(x.nome) +
+                  " · " +
+                  esc(x.descricao) +
+                  "</p>",
+              )
+              .join("") +
+            "</div>";
+          return;
+        }
+        if (tab === "crm") {
+          kanban(p);
+          return;
+        }
+        if (tab === "relatorios") {
+          reports(p);
+          return;
+        }
+        if (tab === "dashboard") {
+          let ent = db.financeiro
+              .filter((x) => x.tipo === "Entrada")
+              .reduce((s, x) => s + Number(x.valor), 0),
+            out = db.financeiro
+              .filter((x) => x.tipo === "Saída")
+              .reduce((s, x) => s + Number(x.valor), 0);
+          let max = Math.max(ent, out, 1);
+          p.innerHTML = `<div class="grid">${[
+            ["Clientes", db.clientes.length],
+            [
+              "Orçamentos pendentes",
+              db.orcamentos.filter((x) => x.status === "Pendente").length,
+            ],
+            [
+              "Projetos ativos",
+              db.projetos.filter((x) => x.status !== "Concluído").length,
+            ],
+            ["Saldo", money(ent - out)],
+          ]
+            .map(
+              ([n, v]) =>
+                `<div class="glass"><small>${n}</small><div class="metric">${v}</div></div>`,
+            )
+            .join(
+              "",
+            )}</div><br><div class="glass"><h3>Fluxo financeiro acumulado</h3><div class="chart"><div><i style="height:${(ent / max) * 110}px"></i>Entradas ${money(ent)}</div><div><i style="height:${(out / max) * 110}px"></i>Saídas ${money(out)}</div></div></div><br><div class="glass"><h3>Solicitações recentes</h3>${
+            db.orcamentos
+              .slice(-5)
+              .reverse()
+              .map(
+                (x) =>
+                  `<p>${esc(x.nome)} · ${esc(x.servico)} · ${esc(x.status)}</p>`,
+              )
+              .join("") || "<p>Nenhuma solicitação cadastrada.</p>"
+          }</div>`;
+          return;
+        }
+        if (tab === "notificacoes") {
+          p.innerHTML =
+            '<div class="glass"><h3>Notificações</h3>' +
+            db.orcamentos
+              .filter((x) => x.status === "Pendente")
+              .map((x) => "<p>Orçamento pendente: " + esc(x.nome) + "</p>")
+              .join("") +
+            db.tarefas
+              .filter(
+                (x) =>
+                  x.status !== "Concluído" &&
+                  x.prazo &&
+                  x.prazo < new Date().toISOString().slice(0, 10),
+              )
+              .map((x) => "<p>Tarefa atrasada: " + esc(x.nome) + "</p>")
+              .join("") +
+            "</div>";
+          return;
+        }
+        if (tab === "backup") {
+          p.innerHTML =
+            '<div class="glass"><h3>Backup local</h3><p>Exporte todos os registros ou restaure um backup. A restauração substitui os dados atuais.</p><button onclick="backup()">Exportar JSON</button><input type="file" accept=".json" onchange="restore(this)"></div>';
+          return;
+        }
+        p.innerHTML = `<div class="glass"><div class="row between"><h3>${names[tab]}</h3><button class="primary" onclick="edit()">+ Novo registro</button></div><input placeholder="Pesquisar..." oninput="rows(this.value)"><div class="scroll"><table><thead><tr>${config[tab].map((f) => `<th>${f[1]}</th>`).join("")}<th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div></div>`;
+        rows("");
+      }
+      function kanban(p) {
+        const stages = config.crm[3][2];
+        p.innerHTML = `<div class="row between"><h2>Funil de vendas</h2><button class="primary" onclick="edit()">+ Oportunidade</button></div><div class="kanban">${stages
+          .map(
+            (stage, i) =>
+              `<section class="glass lane"><h3>${stage}</h3><small>${money(db.crm.filter((x) => x.status === stage).reduce((a, x) => a + Number(x.valor), 0))}</small>${db.crm
+                .filter((x) => x.status === stage)
+                .map(
+                  (x) =>
+                    `<article class="deal"><b>${esc(x.nome)}</b><p>${esc(x.cliente)} · ${money(x.valor)}</p><button onclick="edit('${esc(x.id)}')">Editar</button><button onclick="removeRow('${esc(x.id)}')">Excluir</button>${i > 0 ? `<button onclick="moveDeal('${esc(x.id)}',${i - 1})">←</button>` : ""}${i < stages.length - 1 ? `<button onclick="moveDeal('${esc(x.id)}',${i + 1})">→</button>` : ""}</article>`,
+                )
+                .join("")}</section>`,
+          )
+          .join("")}</div>`;
+      }
+      function moveDeal(id, i) {
+        const x = db.crm.find((x) => x.id === id);
+        if (x) {
+          x.status = config.crm[3][2][i];
+          save();
+          render();
+        }
+      }
+      function reports(p) {
+        p.innerHTML = `<div class="glass"><h2>Relatórios financeiros</h2><label>Mês<input type="month" id="reportMonth" onchange="reportRows()"></label><button onclick="exportCSV()">Exportar CSV</button><button onclick="window.print()">Imprimir / PDF</button><div id="reportRows"></div></div>`;
+        $("reportMonth").value = new Date().toISOString().slice(0, 7);
+        reportRows();
+      }
+      function reportData() {
+        return db.financeiro.filter((x) =>
+          String(x.data).startsWith($("reportMonth").value),
+        );
+      }
+      function reportRows() {
+        const d = reportData(),
+          sum = (t) =>
+            d
+              .filter((x) => x.tipo === t)
+              .reduce((a, x) => a + Number(x.valor), 0);
+        $("reportRows").innerHTML = `<div class="grid">${[
+          ["Receitas", sum("Entrada")],
+          ["Despesas", sum("Saída")],
+          ["Saldo", sum("Entrada") - sum("Saída")],
+          [
+            "Receita recorrente prevista",
+            db.assinaturas
+              .filter((x) => x.status === "Ativa")
+              .reduce((a, x) => a + Number(x.valor), 0),
+          ],
+        ]
+          .map(
+            ([n, v]) =>
+              `<div class="glass"><small>${n}</small><div class="metric">${money(v)}</div></div>`,
+          )
+          .join(
+            "",
+          )}</div><div class="scroll"><table>${d.map((x) => `<tr><td>${esc(x.data)}</td><td>${esc(x.nome)}</td><td>${esc(x.tipo)}</td><td>${money(x.valor)}</td></tr>`).join("")}</table></div>`;
+      }
+      function exportCSV() {
+        const cell = (v) =>
+          '"' +
+          String(v ?? "")
+            .replace(/^[=+@\-]/, "'$&")
+            .replaceAll('"', '""') +
+          '"';
+        const csv = [
+          ["Data", "Descrição", "Tipo", "Valor"],
+          ...reportData().map((x) => [x.data, x.nome, x.tipo, x.valor]),
+        ]
+          .map((r) => r.map(cell).join(";"))
+          .join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+        );
+        a.download = "durand-financeiro.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      function rows(q) {
+        $("rows").innerHTML =
+          db[tab]
+            .filter((x) =>
+              Object.values(x)
+                .join(" ")
+                .toLowerCase()
+                .includes(q.toLowerCase()),
+            )
+            .map(
+              (x) =>
+                `<tr>${config[tab].map(([k]) => `<td>${k === "valor" ? money(x[k]) : esc(x[k])}</td>`).join("")}<td>${["pagamentos", "orcamentos"].includes(tab) && !["Recebido", "Cancelado", "Recusado"].includes(x.status) ? `<button onclick="pixRecord('${esc(x.id)}')">QR Pix</button>` : ""}${tab === "orcamentos" ? `<button onclick="proposal('${esc(x.id)}')">Proposta</button>` : ""}<button onclick="edit('${esc(x.id)}')">Editar</button> <button class="danger" onclick="removeRow('${esc(x.id)}')">Excluir</button></td></tr>`,
+            )
+            .join("") || "<tr><td>Nenhum registro encontrado.</td></tr>";
+      }
+      function edit(id) {
+        editing = id || null;
+        let x = db[tab].find((x) => x.id === id) || {};
+        $("modalTitle").textContent = id ? "Editar registro" : "Novo registro";
+        $("fields").innerHTML = config[tab]
+          .map(
+            ([k, n, t]) =>
+              `<label>${n}${Array.isArray(t) ? `<select name="${k}">${t.map((v) => `<option ${x[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select>` : `<input name="${k}" type="${t || "text"}" ${t === "number" ? 'min="0" step="0.01"' : ""} ${k === "nome" || t === "number" ? "required" : ""} value="${esc(x[k])}">`}</label>`,
+          )
+          .join("");
+        if (tab === "licencas") {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "Gerar referência aleatória";
+          b.onclick = () => {
+            const a = crypto.getRandomValues(new Uint8Array(16));
+            $("fields").querySelector("[name=serial]").value =
+              "DUR-" +
+              Array.from(a, (x) => x.toString(16).padStart(2, "0"))
+                .join("")
+                .toUpperCase();
+          };
+          $("fields").append(b);
+        }
+        $("modal").showModal();
+      }
+      $("editor").onsubmit = (e) => {
+        e.preventDefault();
+        let x = {
+          ...Object.fromEntries(new FormData(e.target)),
+          id: editing || uid(),
+        };
+        if (editing) db[tab] = db[tab].map((y) => (y.id === editing ? x : y));
+        else db[tab].push(x);
+        save();
+        $("modal").close();
+        render();
+      };
+      function removeRow(id) {
+        if (confirm("Excluir este registro?")) {
+          db[tab] = db[tab].filter((x) => x.id !== id);
+          save();
+          render();
+        }
+      }
+      function backup() {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }),
+        );
+        a.download = "durand-backup.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      async function restore(input) {
+        try {
+          let data = JSON.parse(await input.files[0].text());
+          let clean = {};
+          for (let k in config) {
+            if (data[k] === undefined) data[k] = [];
+            if (!Array.isArray(data[k])) throw Error();
+            clean[k] = data[k].map((x) => {
+              if (!x || typeof x !== "object") throw Error();
+              let y = { id: uid() };
+              for (let [f] of config[k]) y[f] = String(x[f] ?? "");
+              if (
+                "valor" in y &&
+                (!Number.isFinite(Number(y.valor)) || Number(y.valor) < 0)
+              )
+                throw Error();
+              return y;
+            });
+          }
+          if (confirm("Substituir todos os registros atuais?")) {
+            db = clean;
+            save();
+            render();
+          }
+        } catch {
+          alert("Backup inválido.");
+        }
+      }
+      // Configure apenas a chave pública anon; nunca use service_role no navegador.
+      const SETTINGS = { url: "", anon: "", whatsapp: "" };
+      const cloud =
+        SETTINGS.url && SETTINGS.anon && window.supabase
+          ? window.supabase.createClient(SETTINGS.url, SETTINGS.anon)
+          : null;
+      let sync = Promise.resolve();
+      function queueSync() {
+        const snapshot = JSON.parse(JSON.stringify(db));
+        sync = sync
+          .catch(() => {})
+          .then(async () => {
+            const { error } = await cloud.rpc("save_workspace", {
+              payload: snapshot,
+            });
+            if (error) alert("Falha ao sincronizar: " + error.message);
+          });
+      }
+      async function loadCloud() {
+        const { data, error } = await cloud.rpc("load_workspace");
+        if (error) throw Error(error.message);
+        db = data || {};
+        for (const k in config) {
+          if (!Array.isArray(db[k])) db[k] = [];
+          db[k] = db[k].filter(
+            (x) =>
+              x &&
+              typeof x === "object" &&
+              /^[a-zA-Z0-9_-]+$/.test(String(x.id)),
+          );
+        }
+      }
+      function admin() {
+        if (!cloud) {
+          $("mode").textContent =
+            "Demonstração local: acesso livre, sem proteção real.";
+          $("auth").showModal();
+          return;
+        }
+        $("mode").textContent = "Acesso restrito a administradores.";
+        $("auth").showModal();
+      }
+      $("login").onsubmit = async (e) => {
+        e.preventDefault();
+        if (cloud) {
+          const f = Object.fromEntries(new FormData(e.target));
+          const { error } = await cloud.auth.signInWithPassword(f);
+          if (error) return alert(error.message);
+          try {
+            await loadCloud();
+          } catch (err) {
+            await cloud.auth.signOut();
+            return alert(err.message);
+          }
+        }
+        $("auth").close();
+        openAdmin();
+      };
+      function portal() {
+        $("site").hidden = true;
+        $("admin").hidden = true;
+        $("assistant").hidden = true;
+        $("portal").hidden = false;
+        if (!cloud)
+          $("clientRows").textContent =
+            "Portal online disponível após configurar Supabase.";
+      }
+      $("clientLogin").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!cloud) return alert("Configure o Supabase.");
+        const { error } = await cloud.auth.signInWithPassword(
+          Object.fromEntries(new FormData(e.target)),
+        );
+        if (error) return alert(error.message);
+        await clientLoad();
+      };
+      async function clientLoad() {
+        const { data, error } = await cloud.rpc("client_quotes");
+        if (error) return alert(error.message);
+        $("clientRows").innerHTML =
+          (data || [])
+            .map(
+              (x) =>
+                `<article class="glass"><h3>${esc(x.servico)}</h3><p>${esc(x.descricao)} · ${money(x.valor)} · ${esc(x.status)}</p>${x.status === "Aceito" && Number(x.valor) > 0 ? `<button onclick="pixDraw(${Number(x.valor)},'${esc(x.id)}')">Pagar via Pix</button>` : ""}${x.status === "Enviado" ? `<button onclick="decision('${esc(x.id)}','Aceito')">Aceitar</button> <button onclick="decision('${esc(x.id)}','Recusado')">Recusar</button>` : ""}</article>`,
+            )
+            .join("") || "Nenhuma proposta vinculada ao seu e-mail.";
+      }
+      async function decision(id, status) {
+        if (!confirm("Confirmar " + status + "?")) return;
+        const { error } = await cloud.rpc("decide_quote", {
+          quote_id: id,
+          new_status: status,
+        });
+        if (error) return alert(error.message);
+        clientLoad();
+      }
+      async function logout() {
+        if (cloud) await cloud.auth.signOut();
+        $("clientRows").textContent = "";
+        site();
+      }
+      $("chatservice").innerHTML = $("serviceSelect").innerHTML;
+      function chatQuote() {
+        const n = $("chatservice").value;
+        const v = services.find((x) => x[0] === n)[1];
+        $("chatlog").innerHTML +=
+          "<p>" +
+          esc(n) +
+          ": a partir de " +
+          money(v) +
+          ". O preço final depende do escopo.</p>";
+        $("serviceSelect").value = n;
+      }
+      function contactWA() {
+        if (!SETTINGS.whatsapp)
+          return alert("Configure o WhatsApp em SETTINGS.");
+        window.open(
+          "https://wa.me/" +
+            SETTINGS.whatsapp +
+            "?text=" +
+            encodeURIComponent(
+              "Olá! Gostaria de orçamento para " + $("chatservice").value,
+            ),
+          "_blank",
+          "noopener",
+        );
+      }
+      function proposal(id) {
+        const x = db.orcamentos.find((y) => y.id === id);
+        if (!x) return;
+        const w = window.open("", "_blank");
+        if (!w) return alert("Permita pop-ups para imprimir.");
+        w.document.write(
+          "<!doctype html><title>Proposta comercial</title><h1>Durand Tech Systen</h1><h2>Proposta comercial</h2><p>Cliente: " +
+            esc(x.nome) +
+            "</p><p>Serviço: " +
+            esc(x.servico) +
+            "</p><p>" +
+            esc(x.descricao) +
+            "</p><h2>" +
+            money(x.valor) +
+            "</h2><p>Status: " +
+            esc(x.status) +
+            "</p>",
+        );
+        w.document.close();
+        w.print();
+      }
+      if (cloud)
+        $("leadmsg").textContent = "Sua solicitação será enviada à equipe.";
+
+      const lines = [
+        "> Inicializando Durand Business Hub...",
+        "> Sistemas sob medida [OK]",
+        "> Automação Python [OK]",
+        "> Desenvolvimento Android [OK]",
+        "> Suporte técnico [ONLINE: demonstração]",
+      ];
+      let line = 0;
+      function terminalTick() {
+        $("terminal").textContent = lines.slice(0, ++line).join("\n");
+        if (line < lines.length) setTimeout(terminalTick, 650);
+      }
+      terminalTick();
+      if ("serviceWorker" in navigator && location.protocol === "https:")
+        navigator.serviceWorker.register("./sw.js").catch(console.warn);
+    </script>
+  </body>
 </html>
