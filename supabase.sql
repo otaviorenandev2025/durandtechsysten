@@ -1,0 +1,17 @@
+-- Execute em um projeto novo. Cadastre usuários pelo painel Authentication.
+create table public.admins (id uuid primary key references auth.users(id));
+create table public.workspace (id int primary key check(id=1), data jsonb not null default '{}');
+insert into public.workspace(id) values(1);
+alter table public.admins enable row level security;
+alter table public.workspace enable row level security;
+create function public.is_admin() returns boolean language sql security definer set search_path='' as $$ select exists(select 1 from public.admins where id=auth.uid()) $$;
+create function public.load_workspace() returns jsonb language plpgsql security definer set search_path='' as $$ begin if not public.is_admin() then raise exception 'Acesso negado'; end if; return (select data from public.workspace where id=1); end $$;
+create function public.save_workspace(payload jsonb) returns void language plpgsql security definer set search_path='' as $$ begin if not public.is_admin() then raise exception 'Acesso negado'; end if; update public.workspace set data=payload where id=1; end $$;
+create function public.submit_lead(payload jsonb) returns void language plpgsql security definer set search_path='' as $$ declare item jsonb; begin if length(payload->>'nome') not between 1 and 200 or length(payload->>'contato') not between 1 and 200 or length(payload->>'descricao') not between 1 and 5000 or coalesce(payload->>'nome','')='' or coalesce(payload->>'contato','')='' or coalesce(payload->>'descricao','')='' then raise exception 'Dados inválidos'; end if; item=jsonb_build_object('id',gen_random_uuid()::text,'nome',payload->>'nome','contato',payload->>'contato','servico',left(payload->>'servico',200),'descricao',payload->>'descricao','valor',0,'status','Pendente'); update public.workspace set data=jsonb_set(data,'{orcamentos}',coalesce(data->'orcamentos','[]'::jsonb)||jsonb_build_array(item)) where id=1; end $$;
+create function public.client_quotes() returns jsonb language sql security definer set search_path='' as $$ select coalesce(jsonb_agg(x),'[]'::jsonb) from public.workspace cross join lateral jsonb_array_elements(coalesce(data->'orcamentos','[]'::jsonb)) x where auth.uid() is not null and lower(x->>'contato')=lower(auth.jwt()->>'email') and x->>'status' in ('Enviado','Aceito','Recusado') $$;
+create function public.decide_quote(quote_id text,new_status text) returns void language plpgsql security definer set search_path='' as $$ begin if auth.uid() is null or new_status not in ('Aceito','Recusado') then raise exception 'Acesso negado'; end if; update public.workspace set data=jsonb_set(data,'{orcamentos}',(select coalesce(jsonb_agg(case when x->>'id'=quote_id and lower(x->>'contato')=lower(auth.jwt()->>'email') and x->>'status'='Enviado' then jsonb_set(x,'{status}',to_jsonb(new_status)) else x end),'[]'::jsonb) from jsonb_array_elements(coalesce(data->'orcamentos','[]'::jsonb)) x)) where id=1; end $$;
+revoke execute on function public.load_workspace(),public.save_workspace(jsonb),public.client_quotes(),public.decide_quote(text,text),public.is_admin() from public,anon;
+grant execute on function public.load_workspace(),public.save_workspace(jsonb),public.client_quotes(),public.decide_quote(text,text),public.is_admin() to authenticated;
+grant execute on function public.submit_lead(jsonb) to anon,authenticated;
+-- Depois de criar o administrador em Authentication, execute:
+-- insert into public.admins(id) values ('UUID-DO-USUARIO');
