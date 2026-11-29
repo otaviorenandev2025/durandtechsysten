@@ -458,6 +458,7 @@
           <h2>Central de gestão</h2>
         </div>
         <button type="button" onclick="site()">Voltar ao site</button>
+        <button type="button" onclick="logout()">Sair da administração</button>
       </div>
       <div class="layout">
         <aside class="glass side" id="side"></aside>
@@ -495,12 +496,12 @@
           name="email"
           type="email"
           placeholder="E-mail"
-          autocomplete="email"
+          autocomplete="email" value="durandtechsysten@gmail.com" readonly required
         ><input
           name="password"
           type="password"
           placeholder="Senha"
-          autocomplete="current-password"
+          autocomplete="current-password" required
         ><button type="submit" class="primary">Entrar</button
         ><button
           type="button"
@@ -2106,6 +2107,7 @@
         $("admin").hidden = true;
       }
       function openAdmin() {
+        if (!adminAuthorized) return admin();
         $("portal").hidden = true;
         $("assistant").hidden = true;
         $("site").hidden = true;
@@ -2446,33 +2448,34 @@
           );
         }
       }
+      const ADMIN_EMAIL = "durandtechsysten@gmail.com";
+      let adminAuthorized = false;
       function admin() {
-        if (!cloud) {
-          $("mode").textContent =
-            "Demonstração local: acesso livre, sem proteção real.";
-          $("auth").showModal();
-          return;
-        }
-        $("mode").textContent = "Acesso restrito a administradores.";
+        if (!cloud) return alert("Configure o Supabase para acessar a administração.");
+        $("mode").textContent = "Acesso exclusivo do administrador.";
+        $("login").elements.password.value = "";
         $("auth").showModal();
       }
       $("login").onsubmit = async (e) => {
         e.preventDefault();
-        if (cloud) {
-          const f = Object.fromEntries(new FormData(e.target));
-          const { error } = await cloud.auth.signInWithPassword(f);
-          if (error) return alert(error.message);
-          try {
-            await loadCloud();
-          } catch (err) {
-            await cloud.auth.signOut();
-            return alert(err.message);
-          }
+        if (!cloud) return alert("Supabase indisponível.");
+        adminAuthorized = false;
+        const password = e.target.elements.password.value;
+        const { error } = await cloud.auth.signInWithPassword({email: ADMIN_EMAIL, password});
+        e.target.elements.password.value = "";
+        if (error) return alert(error.message);
+        try {
+          await loadCloud();
+        } catch (err) {
+          await cloud.auth.signOut();
+          return alert(err.message);
         }
+        adminAuthorized = true;
         $("auth").close();
         openAdmin();
       };
       function portal() {
+        adminAuthorized = false;
         $("site").hidden = true;
         $("admin").hidden = true;
         $("assistant").hidden = true;
@@ -2511,6 +2514,7 @@
         clientLoad();
       }
       async function logout() {
+        adminAuthorized = false;
         if (cloud) await cloud.auth.signOut();
         $("clientRows").textContent = "";
         site();
