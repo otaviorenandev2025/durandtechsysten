@@ -2384,7 +2384,11 @@
         }
       }
       // Configure apenas a chave pública anon; nunca use service_role no navegador.
-      const SETTINGS = { url: "", anon: "", whatsapp: "" };
+      const SETTINGS = {
+    url: 'https://jtxtnczxxkumsiikkdjp.supabase.co',
+    anon: 'sb_publishable_wo8lmjFOt_gV4A-wuwOzIA_zcSuWmyL',
+    whatsapp: '5553997073648'
+};
       const cloud =
         SETTINGS.url && SETTINGS.anon && window.supabase
           ? window.supabase.createClient(SETTINGS.url, SETTINGS.anon)
@@ -2500,7 +2504,7 @@
         if (!SETTINGS.whatsapp)
           return alert("Configure o WhatsApp em SETTINGS.");
         window.open(
-          "https://wa.me/" +
+          "https://wa.me/+5553997073648" +
             SETTINGS.whatsapp +
             "?text=" +
             encodeURIComponent(
