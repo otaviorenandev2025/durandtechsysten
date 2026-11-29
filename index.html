@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#080d19" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#080d19">
     <title>Durand Tech Systen |A sua parceira digital</title>
     <style>
       * {
@@ -46,6 +46,15 @@
       button.primary {
         background: linear-gradient(110deg, #315edb, #784bd8);
         border: 0;
+      }
+      a.button.primary {
+        display: inline-block;
+        cursor: pointer;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        color: white;
+        background: linear-gradient(110deg, #315edb, #784bd8);
       }
       header {
         position: sticky;
@@ -290,6 +299,32 @@
         max-height: 250px;
         overflow: auto;
       }
+      .terminal {
+        color: #82e9cf;
+        white-space: pre-wrap;
+      }
+      .bar i.wide {
+        width: 85%;
+      }
+      .bar i.medium {
+        width: 62%;
+      }
+      .assistant-panel {
+        max-width: 700px;
+        margin: 20px auto;
+      }
+      .pix-dialog {
+        text-align: center;
+        max-width: 390px;
+      }
+      .pix-canvas {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        image-rendering: pixelated;
+        margin: 16px auto;
+        display: block;
+      }
       .notice {
         color: #f7d78b;
       }
@@ -349,11 +384,11 @@
       <nav>
         <a href="#servicos" onclick="site()">Serviços</a
         ><a href="#contato" onclick="site()">Orçamento</a
-        ><button onclick="portal()">Portal do cliente</button
-        ><button onclick="admin()">Central de gestão ↗</button>
+        ><button type="button" onclick="portal()">Portal do cliente</button
+        ><button type="button" onclick="admin()">Central de gestão ↗</button>
       </nav>
     </header>
-    <main id="site">
+    <main id="site" aria-label="Site institucional">
       <section class="hero">
         <div>
           <span class="tag">● TECNOLOGIA SOB MEDIDA</span>
@@ -364,9 +399,7 @@
             Sistemas, sites, automações e aplicativos desenvolvidos para
             simplificar processos e impulsionar negócios.
           </p>
-          <a href="#contato"
-            ><button class="primary">Solicitar orçamento</button></a
-          >
+          <a href="#contato" class="button primary">Solicitar orçamento</a>
           <a href="#servicos">Conhecer soluções →</a>
         </div>
         <div class="glass">
@@ -383,14 +416,10 @@
             </div>
           </div>
           <p>Planejamento · Desenvolvimento · Suporte</p>
-          <div class="bar"><i style="width: 85%"></i></div>
-          <div class="bar"><i style="width: 62%"></i></div>
+          <div class="bar"><i class="wide"></i></div>
+          <div class="bar"><i class="medium"></i></div>
           <small>Ilustração da interface, não indicadores reais.</small>
-          <pre
-            id="terminal"
-            aria-hidden="true"
-            style="color: #82e9cf; white-space: pre-wrap"
-          ></pre>
+          <pre id="terminal" aria-hidden="true" class="terminal"></pre>
         </div>
       </section>
       <section id="servicos">
@@ -402,10 +431,10 @@
         <h2>Vamos construir seu projeto?</h2>
         <form id="lead">
           <div class="grid">
-            <label>Nome<input name="nome" required /></label
+            <label>Nome<input type="text" name="nome" required></label
             ><label
-              >Contato (e-mail ou telefone)<input name="contato" required
-            /></label>
+              >Contato (e-mail ou telefone)<input type="text" name="contato" required
+            ></label>
           </div>
           <label
             >Serviço<select name="servico" id="serviceSelect"></select></label
@@ -414,7 +443,7 @@
               name="descricao"
               required
             ></textarea></label
-          ><button class="primary">Registrar solicitação</button>
+          ><button type="submit" class="primary">Registrar solicitação</button>
           <p id="leadmsg">
             Nesta versão demonstrativa, a solicitação fica salva neste
             navegador.
@@ -422,20 +451,20 @@
         </form>
       </section>
     </main>
-    <main id="admin" hidden>
+    <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
           <span class="tag">WORKSPACE / V5</span>
           <h2>Central de gestão</h2>
         </div>
-        <button onclick="site()">Voltar ao site</button>
+        <button type="button" onclick="site()">Voltar ao site</button>
       </div>
       <div class="layout">
         <aside class="glass side" id="side"></aside>
         <div id="panel"></div>
       </div>
     </main>
-    <main id="portal" hidden>
+    <main id="portal" aria-label="Portal do cliente" hidden>
       <div class="glass">
         <h2>Portal do cliente</h2>
         <p>Entre com seu e-mail e senha cadastrados no Supabase.</p>
@@ -444,27 +473,35 @@
             name="email"
             type="email"
             placeholder="E-mail"
+            autocomplete="email"
             required
-          /><input
+          ><input
             name="password"
             type="password"
             placeholder="Senha"
+            autocomplete="current-password"
             required
-          /><button class="primary">Entrar</button>
+          ><button type="submit" class="primary">Entrar</button>
         </form>
         <div id="clientRows"></div>
-        <button onclick="logout()">Sair</button>
+        <button type="button" onclick="logout()">Sair</button>
       </div>
     </main>
     <dialog id="auth">
       <form id="login">
         <h2>Central administrativa</h2>
         <p id="mode"></p>
-        <input name="email" type="email" placeholder="E-mail" /><input
+        <input
+          name="email"
+          type="email"
+          placeholder="E-mail"
+          autocomplete="email"
+        ><input
           name="password"
           type="password"
           placeholder="Senha"
-        /><button class="primary">Entrar</button
+          autocomplete="current-password"
+        ><button type="submit" class="primary">Entrar</button
         ><button
           type="button"
           onclick="document.getElementById('auth').close()"
@@ -473,51 +510,41 @@
         </button>
       </form>
     </dialog>
-    <section
-      class="glass"
-      style="max-width: 700px; margin: 20px auto"
-      id="assistant"
-    >
+    <section class="glass assistant-panel" id="assistant">
       <h3>Assistente de orçamento</h3>
       <div id="chatlog" class="chatlog">
         <p>Escolha uma solução para consultar o preço inicial.</p>
       </div>
       <select id="chatservice"></select
-      ><button onclick="chatQuote()">Consultar estimativa</button>
-      <button onclick="contactWA()">WhatsApp</button>
+      ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
+      <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
     <footer>© Durand Tech Systen · Business Hub V5</footer>
     <dialog id="modal">
       <form id="editor">
-        <h2 id="modalTitle"></h2>
+        <h2 id="modalTitle">Registro</h2>
         <div id="fields"></div>
         <div class="row">
-          <button class="primary">Salvar</button
+          <button type="submit" class="primary">Salvar</button
           ><button type="button" onclick="modal.close()">Cancelar</button>
         </div>
       </form>
     </dialog>
-    <dialog id="pixDialog" style="text-align: center; max-width: 390px">
+    <dialog id="pixDialog" class="pix-dialog">
       <h2>Pagamento via Pix</h2>
       <div class="metric" id="pixValue"></div>
       <canvas
         id="pixCanvas"
-        style="
-          width: 100%;
-          max-width: 320px;
-          height: auto;
-          image-rendering: pixelated;
-          margin: 16px auto;
-          display: block;
-        "
+        class="pix-canvas"
+        role="img"
         aria-label="QR Code Pix"
       ></canvas>
       <p>
         Escaneie no aplicativo do seu banco e confira o destinatário e o valor.
         A confirmação é manual.
       </p>
-      <button onclick="pixDownload()">Salvar QR Code</button>
-      <button onclick="document.getElementById('pixDialog').close()">
+      <button type="button" onclick="pixDownload()">Salvar QR Code</button>
+      <button type="button" onclick="document.getElementById('pixDialog').close()">
         Fechar
       </button>
     </dialog>
@@ -2385,10 +2412,10 @@
       }
       // Configure apenas a chave pública anon; nunca use service_role no navegador.
       const SETTINGS = {
-    url: 'https://jtxtnczxxkumsiikkdjp.supabase.co',
-    anon: 'sb_publishable_wo8lmjFOt_gV4A-wuwOzIA_zcSuWmyL',
-    whatsapp: '5553997073648'
-};
+        url: "https://jtxtnczxxkumsiikkdjp.supabase.co",
+        anon: "sb_publishable_wo8lmjFOt_gV4A-wuwOzIA_zcSuWmyL",
+        whatsapp: "5553997073648",
+      };
       const cloud =
         SETTINGS.url && SETTINGS.anon && window.supabase
           ? window.supabase.createClient(SETTINGS.url, SETTINGS.anon)
@@ -2501,22 +2528,24 @@
         $("serviceSelect").value = n;
       }
       function contactWA() {
-    const telefone = "5553997073648";
-    const servico = document.getElementById("chatservice").value;
+        const telefone = "5553997073648";
+        const servico = document.getElementById("chatservice").value;
 
-    const mensagem =
-        "Olá, Durand Tech Systen!\n\n" +
-        "Gostaria de solicitar um orçamento.\n\n" +
-        "Serviço: " + servico + "\n\n" +
-        "Aguardo atendimento. Obrigado!";
+        const mensagem =
+          "Olá, Durand Tech Systen!\n\n" +
+          "Gostaria de solicitar um orçamento.\n\n" +
+          "Serviço: " +
+          servico +
+          "\n\n" +
+          "Aguardo atendimento. Obrigado!";
 
-    const url = "https://web.whatsapp.com/send?phone="
-        + telefone
-        + "&text="
-        + encodeURIComponent(mensagem);
+        const url =
+          "https://web.whatsapp.com/send?phone=" +
+          telefone +
+          "&text=" +
+          encodeURIComponent(mensagem);
 
-    window.open(url, "_blank", "noopener,noreferrer");
-}
+        window.open(url, "_blank", "noopener,noreferrer");
       }
       function proposal(id) {
         const x = db.orcamentos.find((y) => y.id === id);
