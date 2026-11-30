@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" type="image/png" href="./icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#080d19">
-    <link rel="icon" type="image/png" href="./icon-192.png">
     <title>Durand Tech Systen |A sua parceira digital</title>
     <style>
       * {
@@ -388,6 +388,16 @@
           color: #333;
         }
       }
+    
+      /* Apresentação do fundador */
+      #sobre {scroll-margin-top: 100px;}
+      .founder {display:grid;grid-template-columns:minmax(180px,290px) 1fr;gap:36px;align-items:center;}
+      .founder-photo {padding:3px;border-radius:24px;background:linear-gradient(135deg,#80dfff,#784bd8);box-shadow:0 0 35px #6554da55;overflow:hidden;}
+      .founder-photo img {display:block;width:100%;height:auto;border-radius:21px;transition:transform .35s ease;}
+      .founder-photo:hover img {transform:scale(1.025);}
+      .founder-skills span {border:1px solid #80dfff44;border-radius:20px;padding:7px 12px;color:#80dfff;}
+      @media(max-width:760px){.founder{grid-template-columns:1fr;gap:20px}.founder-photo{max-width:280px;margin:auto}.founder h2{font-size:26px}}
+      @media(prefers-reduced-motion:reduce){.founder-photo img{transition:none}.founder-photo:hover img{transform:none}}
     </style>
   </head>
   <body>
@@ -395,7 +405,7 @@
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
       <nav>
         <a href="#servicos" onclick="site()">Serviços</a
-        ><a href="#contato" onclick="site()">Orçamento</a
+        ><a href="#sobre" onclick="site()">Sobre</a><a href="#contato" onclick="site()">Orçamento</a
         ><button type="button" onclick="portal()">Portal do cliente</button
         ><button type="button" onclick="admin()">Central de gestão ↗</button>
       </nav>
@@ -438,6 +448,18 @@
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
         <div class="grid" id="services"></div>
+      </section>
+      <section id="sobre" class="glass founder" aria-labelledby="founder-title">
+        <div class="founder-photo"><img src="./fundador.webp" alt="Retrato profissional do fundador da Durand Tech Systen" width="720" height="960" loading="lazy" decoding="async"></div>
+        <div>
+          <span class="tag">CONHEÇA O FUNDADOR</span>
+          <h2 id="founder-title">Otávio Renan Durand Rosa</h2>
+          <p class="accent">Fundador &amp; desenvolvedor | Durand Tech Systen</p>
+          <p>Transformo ideias em soluções tecnológicas, desenvolvendo sistemas sob medida, sites, aplicativos Android e automações para simplificar processos e ajudar negócios a crescer.</p>
+          <div class="row founder-skills"><span>Python</span><span>Web</span><span>Android</span><span>Automação</span></div>
+          <p>Tecnologia, inovação e compromisso com você.</p>
+          <a class="button primary" href="#contato">Vamos conversar</a>
+        </div>
       </section>
       <section id="contato" class="glass">
         <h2>Vamos construir seu projeto?</h2>
@@ -2607,7 +2629,7 @@
 
       // Terminal animado em loop contínuo.
       const lines = [
-        "> Inicializando Durand Business...",
+        "> Inicializando Durand Tech Systen Solutions...",
         "> Sites e Landing Pages [OK]",
         "> Sistemas sob medida [OK]",
         "> Automação Python [OK]",
