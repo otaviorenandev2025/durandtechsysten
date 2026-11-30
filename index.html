@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" href="./icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#080d19">
-    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" href="./icon-192.png">
     <title>Durand Tech Systen |A sua parceira digital</title>
     <style>
       * {
@@ -445,6 +445,7 @@
           <pre id="terminal" aria-hidden="true" class="terminal"></pre>
         </div>
       </section>
+      <section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
       <section id="servicos">
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
@@ -489,7 +490,7 @@
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
-          <span class="tag">WORKSPACE / V6</span>
+          <span class="tag">WORKSPACE / V7</span>
           <h2>Central de gestão</h2>
         </div>
         <button type="button" onclick="site()">Voltar ao site</button>
@@ -555,7 +556,7 @@
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V6</footer>
+    <footer>© Durand Tech Systen · Business Hub V7</footer>
     <dialog id="modal">
       <form id="editor">
         <h2 id="modalTitle">Registro</h2>
@@ -2073,6 +2074,11 @@
           ["status", "Status", ["Pendente", "Em andamento", "Concluído"]],
         ],
       };
+      Object.assign(config, {
+        produtos: [['nome','Software'],['descricao','Descrição'],['valor','Preço','number'],['url','URL de demonstração'],['status','Visibilidade',['Rascunho','Publicado']]],
+        agenda: [['nome','Compromisso'],['cliente','Cliente'],['prazo','Data','date'],['hora','Hora','time'],['status','Status',['Agendado','Concluído','Cancelado']]],
+        contas: [['nome','Descrição'],['cliente','Pessoa / empresa'],['valor','Valor','number'],['tipo','Tipo',['A pagar','A receber']],['prazo','Vencimento','date'],['status','Status',['Pendente','Liquidado','Cancelado']]]
+      });
       let db = {};
       try {
         db = JSON.parse(localStorage.getItem("durandHubV1")) || {};
@@ -2172,6 +2178,7 @@
           notificacoes: "Notificações",
           empresa: "Configurações da empresa",
           chat: "Chat com clientes",
+          produtos: "Catálogo de softwares", agenda: "Agenda", contas: "Contas a pagar / receber",
         };
         $("side").innerHTML = Object.entries(names)
           .map(
@@ -2180,6 +2187,7 @@
           )
           .join("");
         let p = $("panel");
+        if (!adminAuthorized) return admin();
         if(tab === "empresa") return companyPanel(p);
         if(tab === "chat") return chatPanel(p,true);
         if (tab === "auditoria") {
@@ -2366,7 +2374,7 @@
             )
             .map(
               (x) =>
-                `<tr>${config[tab].map(([k]) => `<td>${k === "valor" ? money(x[k]) : esc(x[k])}</td>`).join("")}<td>${["pagamentos", "orcamentos"].includes(tab) && !["Recebido", "Cancelado", "Recusado"].includes(x.status) ? `<button onclick="pixRecord('${esc(x.id)}')">QR Pix</button>` : ""}${tab === "pagamentos" && x.status === "Recebido" ? `<button onclick="receipt('${esc(x.id)}')">Recibo</button>` : ""}${tab === "orcamentos" ? `<button onclick="proposal('${esc(x.id)}')">Proposta</button>` : ""}<button onclick="edit('${esc(x.id)}')">Editar</button> <button class="danger" onclick="removeRow('${esc(x.id)}')">Excluir</button></td></tr>`,
+                `<tr>${config[tab].map(([k]) => `<td>${k === "valor" ? money(x[k]) : esc(x[k])}</td>`).join("")}<td>${["pagamentos", "orcamentos"].includes(tab) && !["Recebido", "Cancelado", "Recusado"].includes(x.status) ? `<button onclick="pixRecord('${esc(x.id)}')">QR Pix</button>` : ""}${tab === "pagamentos" && x.status === "Recebido" ? `<button onclick="receipt('${esc(x.id)}')">Recibo</button>` : ""}${tab === "contratos" ? `<button onclick="v7Contract('${esc(x.id)}')">Imprimir</button>` : ""}${tab === "orcamentos" ? `<button onclick="proposal('${esc(x.id)}')">Proposta</button>` : ""}<button onclick="edit('${esc(x.id)}')">Editar</button> <button class="danger" onclick="removeRow('${esc(x.id)}')">Excluir</button></td></tr>`,
             )
             .join("") || "<tr><td>Nenhum registro encontrado.</td></tr>";
       }
@@ -2616,6 +2624,7 @@
         w.print();
       }
 
+      function v7Contract(id){const x=db.contratos.find(y=>y.id===id);if(!x)return;const w=window.open('','_blank');if(!w)return alert('Permita pop-ups');w.document.write('<!doctype html><meta charset="utf-8"><title>Contrato</title>'+companyHeader()+`<h2>${esc(x.nome)}</h2><p>Cliente: ${esc(x.cliente)}</p><p style="white-space:pre-wrap">${esc(x.descricao)}</p><p>Valor: ${money(x.valor)}</p><p>Prazo: ${esc(x.prazo)}</p><p>________________________________</p><p>Assinatura</p>`);w.document.close();w.print();}
       function companyHeader(){const c=db.empresa||{};return `<h1>◈ ${esc(c.nome||'Durand Tech Systen')}</h1><p>${esc(c.documento)} · ${esc(c.email)} · ${esc(c.endereco)}</p>`;}
       function companyPanel(p){const c=db.empresa||{};p.innerHTML=`<div class="glass"><h2>Dados da empresa</h2><form id="companyForm">${[['nome','Nome'],['documento','CNPJ / CPF'],['email','E-mail'],['endereco','Endereço']].map(([k,n])=>`<label>${n}<input name="${k}" value="${esc(c[k]|| (k==='nome'?'Durand Tech Systen':''))}"></label>`).join('')}<button class="primary">Salvar</button></form></div>`;$('companyForm').onsubmit=e=>{e.preventDefault();db.empresa=Object.fromEntries(new FormData(e.target));save();};}
       function receipt(id){const x=db.pagamentos.find(y=>y.id===id);if(!x||x.status!=='Recebido')return;const w=window.open('','_blank');if(!w)return alert('Permita pop-ups');w.document.write('<!doctype html><title>Recibo</title>'+companyHeader()+`<h2>Recibo de pagamento</h2><p>Recebemos de ${esc(x.cliente)} o valor de ${money(x.valor)}, referente a ${esc(x.nome)}.</p><p>Referência: ${esc(x.id)}</p><p>Emitido em ${new Date().toLocaleDateString('pt-BR')}</p><p>________________________________</p>`);w.document.close();w.print();}
@@ -2630,7 +2639,7 @@
 
       // Terminal animado em loop contínuo.
       const lines = [
-        "> Inicializando Durand Tech Systen Solutions...",
+        "> Inicializando Durand Business Hub V7...",
         "> Sites e Landing Pages [OK]",
         "> Sistemas sob medida [OK]",
         "> Automação Python [OK]",
@@ -2653,6 +2662,13 @@
           setTimeout(() => { terminalPosition = 0; terminalTick(); }, 5000);
         }
       }
+      async function v7Catalog(){
+        const el=$('v7Catalog'); if(!cloud){el.textContent='Catálogo indisponível.';return;}
+        const {data,error}=await cloud.rpc('v7_catalog');
+        if(error){el.textContent='Catálogo temporariamente indisponível.';return;}
+        el.innerHTML=(data||[]).map(x=>`<article class="glass"><h3>${esc(x.nome)}</h3><p>${esc(x.descricao)}</p><div class="metric">${money(x.valor)}</div><a href="#contato">Solicitar informações →</a></article>`).join('')||'<p>Novos produtos em breve.</p>';
+      }
+      v7Catalog();
       terminalTick();
       if ("serviceWorker" in navigator && location.protocol === "https:")
         navigator.serviceWorker.register("./sw.js").catch(console.warn);
