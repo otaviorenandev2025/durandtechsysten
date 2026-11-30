@@ -455,7 +455,7 @@
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
-          <span class="tag">WORKSPACE / V5</span>
+          <span class="tag">WORKSPACE / V6</span>
           <h2>Central de gestão</h2>
         </div>
         <button type="button" onclick="site()">Voltar ao site</button>
@@ -485,14 +485,14 @@
             required
           ><button type="submit" class="primary">Entrar</button>
         </form>
-        <div id="clientRows"></div>
+        <div id="clientRows"></div><div id="clientChat"></div>
         <button type="button" onclick="logout()">Sair</button>
       </div>
     </main>
     <dialog id="auth">
       <form id="login">
         <h2>Central administrativa</h2>
-        <p id="mode"></p>
+        <p id="mode"></p><button type="button" onclick="resetPassword()">Recuperar senha</button>
         <input
           name="email"
           type="email"
@@ -521,7 +521,7 @@
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V5</footer>
+    <footer>© Durand Tech Systen · Business Hub V6</footer>
     <dialog id="modal">
       <form id="editor">
         <h2 id="modalTitle">Registro</h2>
@@ -2136,6 +2136,8 @@
           tarefas: "Tarefas",
           backup: "Backup",
           notificacoes: "Notificações",
+          empresa: "Configurações da empresa",
+          chat: "Chat com clientes",
         };
         $("side").innerHTML = Object.entries(names)
           .map(
@@ -2144,6 +2146,8 @@
           )
           .join("");
         let p = $("panel");
+        if(tab === "empresa") return companyPanel(p);
+        if(tab === "chat") return chatPanel(p,true);
         if (tab === "auditoria") {
           p.innerHTML =
             "<div class=glass><h3>Histórico local de alterações</h3><p>Registro informativo, não inviolável.</p>" +
@@ -2208,6 +2212,7 @@
               )
               .join("") || "<p>Nenhuma solicitação cadastrada.</p>"
           }</div>`;
+          monthlyChart(p);
           return;
         }
         if (tab === "notificacoes") {
@@ -2327,7 +2332,7 @@
             )
             .map(
               (x) =>
-                `<tr>${config[tab].map(([k]) => `<td>${k === "valor" ? money(x[k]) : esc(x[k])}</td>`).join("")}<td>${["pagamentos", "orcamentos"].includes(tab) && !["Recebido", "Cancelado", "Recusado"].includes(x.status) ? `<button onclick="pixRecord('${esc(x.id)}')">QR Pix</button>` : ""}${tab === "orcamentos" ? `<button onclick="proposal('${esc(x.id)}')">Proposta</button>` : ""}<button onclick="edit('${esc(x.id)}')">Editar</button> <button class="danger" onclick="removeRow('${esc(x.id)}')">Excluir</button></td></tr>`,
+                `<tr>${config[tab].map(([k]) => `<td>${k === "valor" ? money(x[k]) : esc(x[k])}</td>`).join("")}<td>${["pagamentos", "orcamentos"].includes(tab) && !["Recebido", "Cancelado", "Recusado"].includes(x.status) ? `<button onclick="pixRecord('${esc(x.id)}')">QR Pix</button>` : ""}${tab === "pagamentos" && x.status === "Recebido" ? `<button onclick="receipt('${esc(x.id)}')">Recibo</button>` : ""}${tab === "orcamentos" ? `<button onclick="proposal('${esc(x.id)}')">Proposta</button>` : ""}<button onclick="edit('${esc(x.id)}')">Editar</button> <button class="danger" onclick="removeRow('${esc(x.id)}')">Excluir</button></td></tr>`,
             )
             .join("") || "<tr><td>Nenhum registro encontrado.</td></tr>";
       }
@@ -2388,13 +2393,13 @@
       async function restore(input) {
         try {
           let data = JSON.parse(await input.files[0].text());
-          let clean = {};
+          let clean = {empresa: data.empresa || {}};
           for (let k in config) {
             if (data[k] === undefined) data[k] = [];
             if (!Array.isArray(data[k])) throw Error();
             clean[k] = data[k].map((x) => {
               if (!x || typeof x !== "object") throw Error();
-              let y = { id: uid() };
+              let y = { id: /^[a-zA-Z0-9_-]+$/.test(String(x.id)) ? String(x.id) : uid() };
               for (let [f] of config[k]) y[f] = String(x[f] ?? "");
               if (
                 "valor" in y &&
@@ -2424,15 +2429,16 @@
           ? window.supabase.createClient(SETTINGS.url, SETTINGS.anon)
           : null;
       let sync = Promise.resolve();
+      let cloudBaseline = {};
       function queueSync() {
         const snapshot = JSON.parse(JSON.stringify(db));
+        const previous = JSON.parse(JSON.stringify(cloudBaseline));
+        cloudBaseline = snapshot;
         sync = sync
           .catch(() => {})
           .then(async () => {
-            const { error } = await cloud.rpc("save_workspace", {
-              payload: snapshot,
-            });
-            if (error) alert("Falha ao sincronizar: " + error.message);
+            const { error } = await cloud.rpc("v6_merge_workspace", {payload: snapshot, previous});
+            if (error) { alert("Falha ao sincronizar: " + error.message + ". Exporte um backup antes de recarregar."); }
           });
       }
       async function loadCloud() {
@@ -2448,6 +2454,7 @@
               /^[a-zA-Z0-9_-]+$/.test(String(x.id)),
           );
         }
+        cloudBaseline = JSON.parse(JSON.stringify(db));
       }
       const ADMIN_EMAIL = "durandtechsysten@gmail.com";
       let adminAuthorized = false;
@@ -2493,6 +2500,7 @@
         );
         if (error) return alert(error.message);
         await clientLoad();
+        chatPanel($("clientChat"),false);
       };
       async function clientLoad() {
         const { data, error } = await cloud.rpc("client_quotes");
@@ -2517,7 +2525,7 @@
       async function logout() {
         adminAuthorized = false;
         if (cloud) await cloud.auth.signOut();
-        $("clientRows").textContent = "";
+        $("clientRows").textContent = ""; $("clientChat").textContent = "";
         site();
       }
       $("chatservice").innerHTML = $("serviceSelect").innerHTML;
@@ -2558,7 +2566,7 @@
         const w = window.open("", "_blank");
         if (!w) return alert("Permita pop-ups para imprimir.");
         w.document.write(
-          "<!doctype html><title>Proposta comercial</title><h1>Durand Tech Systen</h1><h2>Proposta comercial</h2><p>Cliente: " +
+          "<!doctype html><title>Proposta comercial</title>" + companyHeader() + "<h2>Proposta comercial</h2><p>Cliente: " +
             esc(x.nome) +
             "</p><p>Serviço: " +
             esc(x.servico) +
@@ -2573,6 +2581,16 @@
         w.document.close();
         w.print();
       }
+
+      function companyHeader(){const c=db.empresa||{};return `<h1>◈ ${esc(c.nome||'Durand Tech Systen')}</h1><p>${esc(c.documento)} · ${esc(c.email)} · ${esc(c.endereco)}</p>`;}
+      function companyPanel(p){const c=db.empresa||{};p.innerHTML=`<div class="glass"><h2>Dados da empresa</h2><form id="companyForm">${[['nome','Nome'],['documento','CNPJ / CPF'],['email','E-mail'],['endereco','Endereço']].map(([k,n])=>`<label>${n}<input name="${k}" value="${esc(c[k]|| (k==='nome'?'Durand Tech Systen':''))}"></label>`).join('')}<button class="primary">Salvar</button></form></div>`;$('companyForm').onsubmit=e=>{e.preventDefault();db.empresa=Object.fromEntries(new FormData(e.target));save();};}
+      function receipt(id){const x=db.pagamentos.find(y=>y.id===id);if(!x||x.status!=='Recebido')return;const w=window.open('','_blank');if(!w)return alert('Permita pop-ups');w.document.write('<!doctype html><title>Recibo</title>'+companyHeader()+`<h2>Recibo de pagamento</h2><p>Recebemos de ${esc(x.cliente)} o valor de ${money(x.valor)}, referente a ${esc(x.nome)}.</p><p>Referência: ${esc(x.id)}</p><p>Emitido em ${new Date().toLocaleDateString('pt-BR')}</p><p>________________________________</p>`);w.document.close();w.print();}
+      function monthlyChart(p){const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;});const values=months.map(m=>['Entrada','Saída'].map(t=>db.financeiro.filter(x=>String(x.data).startsWith(m)&&x.tipo===t).reduce((a,x)=>a+Number(x.valor||0),0)));const max=Math.max(1,...values.flat());p.insertAdjacentHTML('beforeend',`<div class="glass"><h3>Últimos seis meses</h3><p>Azul: receitas · Rosa: despesas</p>${months.map((m,i)=>`<p>${m} · ${money(values[i][0])} / ${money(values[i][1])}</p><div class="bar"><i style="width:${100*values[i][0]/max}%"></i></div><div class="bar"><i style="background:#e879a0;width:${100*values[i][1]/max}%"></i></div>`).join('')}</div>`);}
+      async function resetPassword(){if(!cloud)return alert('Supabase indisponível');const {error}=await cloud.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:location.origin+location.pathname});alert(error?error.message:'Confira seu e-mail.');}
+      if(cloud) cloud.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')setTimeout(async()=>{const p=prompt('Nova senha (mínimo 12 caracteres)');if(!p||p.length<12)return alert('Senha não alterada.');const {error}=await cloud.auth.updateUser({password:p});alert(error?error.message:'Senha atualizada.');},0);});
+      let chatTimer;
+      function chatPanel(p,isAdmin){clearInterval(chatTimer);p.innerHTML=`<div class="glass"><h3>Chat</h3>${isAdmin?'<input id="chatEmail" type="email" placeholder="E-mail do cliente">':''}<div id="v6ChatRows"></div><form id="v6ChatForm"><textarea name="message" required maxlength="2000" placeholder="Mensagem"></textarea><button class="primary">Enviar</button></form></div>`;const email=()=>isAdmin?$('chatEmail')?.value.trim():null;async function refresh(){if(!p.querySelector('#v6ChatRows')|| (isAdmin?(!adminAuthorized||tab!=='chat'||$('admin').hidden):$('portal').hidden)){clearInterval(chatTimer);return;}const {data,error}=await cloud.rpc('v6_chat_read',{recipient:email()});const el=p.querySelector('#v6ChatRows');if(el)el.innerHTML=error?esc(error.message):(data||[]).map(x=>`<p><b>${esc(x.sender)}</b> · ${esc(x.created_at)}<br>${esc(x.body)}</p>`).join('');}p.querySelector('form').onsubmit=async e=>{e.preventDefault();const {error}=await cloud.rpc('v6_chat_send',{recipient:email(),message:e.target.elements.message.value});if(error)return alert(error.message);e.target.reset();refresh();};refresh();chatTimer=setInterval(refresh,5000);}
+
       if (cloud)
         $("leadmsg").textContent = "Sua solicitação será enviada à equipe.";
 
