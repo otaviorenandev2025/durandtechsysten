@@ -303,6 +303,17 @@
       .terminal {
         color: #82e9cf;
         white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        min-height: 15em;
+        font: 12px/1.5 Consolas, monospace;
+      }
+      .terminal::after {
+        content: "▌";
+        animation: terminalBlink 1s steps(1) infinite;
+      }
+      @keyframes terminalBlink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .terminal::after { animation: none; }
       }
       .bar i.wide {
         width: 85%;
@@ -2594,17 +2605,30 @@
       if (cloud)
         $("leadmsg").textContent = "Sua solicitação será enviada à equipe.";
 
+      // Terminal animado em loop contínuo.
       const lines = [
-        "> Inicializando Durand Business Hub...",
+        "> Inicializando Durand Business Hub V6...",
+        "> Sites e Landing Pages [OK]",
         "> Sistemas sob medida [OK]",
         "> Automação Python [OK]",
-        "> Desenvolvimento Android [OK]",
-        "> Suporte técnico [ONLINE: demonstração]",
+        "> Aplicativos Android [OK]",
+        "> Suporte e manutenção [OK]",
+        "> Durand Tech Systen | A sua parceira digital"
       ];
-      let line = 0;
+      const terminalText = lines.join("\n");
+      const terminalElement = $("terminal");
+      let terminalPosition = 0;
       function terminalTick() {
-        $("terminal").textContent = lines.slice(0, ++line).join("\n");
-        if (line < lines.length) setTimeout(terminalTick, 650);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          terminalElement.textContent = terminalText;
+          return;
+        }
+        terminalElement.textContent = terminalText.slice(0, terminalPosition++);
+        if (terminalPosition <= terminalText.length) {
+          setTimeout(terminalTick, 35);
+        } else {
+          setTimeout(() => { terminalPosition = 0; terminalTick(); }, 5000);
+        }
       }
       terminalTick();
       if ("serviceWorker" in navigator && location.protocol === "https:")
