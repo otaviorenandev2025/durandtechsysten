@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" href="./icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#080d19">
-    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="img" type="image/png" href="./icon-192.png">
     <title>Durand Tech Systen |A sua parceira digital</title>
     <style>
       * {
@@ -490,7 +490,7 @@
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
-          <span class="tag">WORKSPACE / V7</span>
+          <span class="tag">WORKSPACE / V8</span>
           <h2>Central de gestão</h2>
         </div>
         <button type="button" onclick="site()">Voltar ao site</button>
@@ -556,7 +556,7 @@
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V7</footer>
+    <footer>© Durand Tech Systen · Business Hub V8</footer>
     <dialog id="modal">
       <form id="editor">
         <h2 id="modalTitle">Registro</h2>
@@ -2515,6 +2515,7 @@
         e.target.elements.password.value = "";
         if (error) return alert(error.message);
         try {
+          await v8Verify();
           await loadCloud();
         } catch (err) {
           await cloud.auth.signOut();
@@ -2524,6 +2525,13 @@
         $("auth").close();
         openAdmin();
       };
+
+      async function v8Verify(){
+        const call=async(body)=>{const r=await cloud.functions.invoke('admin-email',{body});if(r.error||!r.data?.ok){let msg=r.data?.error;try{msg=msg||(await r.error?.context?.json())?.error;}catch{}throw Error(msg||r.error?.message||'Falha na verificação por e-mail');}};
+        await call({action:'send'});
+        const emailCode=prompt('Digite o código de 6 dígitos enviado ao e-mail administrativo');if(!/^\d{6}$/.test(emailCode||''))throw Error('Código inválido');
+        await call({action:'verify',code:emailCode});
+      }
       function portal() {
         adminAuthorized = false;
         $("site").hidden = true;
@@ -2639,7 +2647,7 @@
 
       // Terminal animado em loop contínuo.
       const lines = [
-        "> Inicializando Durand Tech Systen...",
+        "> Inicializando Durand Business Hub V8...",
         "> Sites e Landing Pages [OK]",
         "> Sistemas sob medida [OK]",
         "> Automação Python [OK]",
