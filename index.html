@@ -400,7 +400,7 @@
       @media(max-width:760px){.founder{grid-template-columns:1fr;gap:20px}.founder-photo{max-width:280px;margin:auto}.founder h2{font-size:26px}}
       @media(prefers-reduced-motion:reduce){.founder-photo img{transition:none}.founder-photo:hover img{transform:none}}
     </style>
-  </head>
+  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101827;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style></head>
   <body>
     <header>
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
@@ -445,7 +445,7 @@
           <pre id="terminal" aria-hidden="true" class="terminal"></pre>
         </div>
       </section>
-      <section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
+      <section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="grid" id="v9Catalog"></div><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
       <section id="servicos">
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
@@ -490,7 +490,7 @@
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
-          <span class="tag">WORKSPACE / V8</span>
+          <span class="tag">WORKSPACE / V9</span>
           <h2>Central de gestão</h2>
         </div>
         <button type="button" onclick="site()">Voltar ao site</button>
@@ -504,24 +504,28 @@
     <main id="portal" aria-label="Portal do cliente" hidden>
       <div class="glass">
         <h2>Portal do cliente</h2>
-        <p>Entre com seu e-mail e senha cadastrados no Supabase.</p>
-        <form id="clientLogin">
-          <input
-            name="email"
-            type="email"
-            placeholder="E-mail"
-            autocomplete="email"
-            required
-          ><input
-            name="password"
-            type="password"
-            placeholder="Senha"
-            autocomplete="current-password"
-            required
-          ><button type="submit" class="primary">Entrar</button>
-        </form>
-        <div id="clientRows"></div><div id="clientChat"></div>
-        <button type="button" onclick="logout()">Sair</button>
+        <section id="clientAccess">
+          <p>Bem-vindo! Crie sua conta ou acesse sua área exclusiva.</p>
+          <div class="actions"><button type="button" class="primary" onclick="clientMode('register')">Criar conta</button> <button type="button" onclick="clientMode('login')">Tenho conta</button></div>
+          <h3 id="clientTitle">Entrar na minha conta</h3>
+          <form id="clientLogin">
+            <label id="clientNameWrap" hidden>Nome completo<input name="fullName" autocomplete="name" maxlength="120"></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <label id="clientPasswordWrap">Senha<input name="password" type="password" autocomplete="current-password" required></label>
+            <label id="clientConfirmWrap" hidden>Confirme a senha<input name="confirmPassword" type="password" autocomplete="new-password"></label>
+            <label id="clientShowWrap"><input type="checkbox" onchange="clientShowPassword(this.checked)"> Mostrar senha</label>
+            <button type="submit" class="primary" id="clientSubmit">Entrar</button>
+          </form>
+          <button type="button" onclick="clientMode('recover')">Esqueci minha senha</button>
+          <p id="clientMessage" role="status" aria-live="polite"></p>
+        </section>
+        <section id="clientAccount" hidden>
+          <h3 id="clientWelcome"></h3><p id="clientIdentity"></p>
+          <button type="button" onclick="clientRefresh()">Atualizar meus dados</button>
+          <button type="button" onclick="clientChangePassword()">Alterar senha</button>
+          <button type="button" onclick="logout()">Sair da conta</button>
+          <h3>Meus pedidos de software</h3><p id="v9Selection"></p><div id="v9Orders"></div><h3>Minhas propostas</h3><div id="clientRows"></div><div id="clientChat"></div>
+        </section>
       </div>
     </main>
     <dialog id="auth">
@@ -556,7 +560,7 @@
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V8</footer>
+    <footer>© Durand Tech Systen · Business Hub V9</footer>
     <dialog id="modal">
       <form id="editor">
         <h2 id="modalTitle">Registro</h2>
@@ -1952,6 +1956,7 @@
       }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./marketplace.js"></script>
     <script>
       // Dados locais e configuração dos módulos.
       const services = [
@@ -2178,7 +2183,7 @@
           notificacoes: "Notificações",
           empresa: "Configurações da empresa",
           chat: "Chat com clientes",
-          produtos: "Catálogo de softwares", agenda: "Agenda", contas: "Contas a pagar / receber",
+          marketplace: "Marketplace V9", produtos: "Catálogo de softwares", agenda: "Agenda", contas: "Contas a pagar / receber",
         };
         $("side").innerHTML = Object.entries(names)
           .map(
@@ -2188,6 +2193,7 @@
           .join("");
         let p = $("panel");
         if (!adminAuthorized) return admin();
+        if(tab === "marketplace") return v9admin(p).catch(e=>alert(e.message));
         if(tab === "empresa") return companyPanel(p);
         if(tab === "chat") return chatPanel(p,true);
         if (tab === "auditoria") {
@@ -2534,24 +2540,10 @@
       }
       function portal() {
         adminAuthorized = false;
-        $("site").hidden = true;
-        $("admin").hidden = true;
-        $("assistant").hidden = true;
-        $("portal").hidden = false;
-        if (!cloud)
-          $("clientRows").textContent =
-            "Portal online disponível após configurar Supabase.";
+        $("site").hidden = true; $("admin").hidden = true;
+        $("assistant").hidden = true; $("portal").hidden = false;
+        clientRefresh();
       }
-      $("clientLogin").onsubmit = async (e) => {
-        e.preventDefault();
-        if (!cloud) return alert("Configure o Supabase.");
-        const { error } = await cloud.auth.signInWithPassword(
-          Object.fromEntries(new FormData(e.target)),
-        );
-        if (error) return alert(error.message);
-        await clientLoad();
-        chatPanel($("clientChat"),false);
-      };
       async function clientLoad() {
         const { data, error } = await cloud.rpc("client_quotes");
         if (error) return alert(error.message);
@@ -2575,7 +2567,7 @@
       async function logout() {
         adminAuthorized = false;
         if (cloud) await cloud.auth.signOut();
-        $("clientRows").textContent = ""; $("clientChat").textContent = "";
+        $("v9Orders").replaceChildren(); $("v9Selection").textContent=""; window.v9Selected=null; $("clientRows").textContent = ""; $("clientChat").textContent = "";
         site();
       }
       $("chatservice").innerHTML = $("serviceSelect").innerHTML;
@@ -2638,7 +2630,7 @@
       function receipt(id){const x=db.pagamentos.find(y=>y.id===id);if(!x||x.status!=='Recebido')return;const w=window.open('','_blank');if(!w)return alert('Permita pop-ups');w.document.write('<!doctype html><title>Recibo</title>'+companyHeader()+`<h2>Recibo de pagamento</h2><p>Recebemos de ${esc(x.cliente)} o valor de ${money(x.valor)}, referente a ${esc(x.nome)}.</p><p>Referência: ${esc(x.id)}</p><p>Emitido em ${new Date().toLocaleDateString('pt-BR')}</p><p>________________________________</p>`);w.document.close();w.print();}
       function monthlyChart(p){const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;});const values=months.map(m=>['Entrada','Saída'].map(t=>db.financeiro.filter(x=>String(x.data).startsWith(m)&&x.tipo===t).reduce((a,x)=>a+Number(x.valor||0),0)));const max=Math.max(1,...values.flat());p.insertAdjacentHTML('beforeend',`<div class="glass"><h3>Últimos seis meses</h3><p>Azul: receitas · Rosa: despesas</p>${months.map((m,i)=>`<p>${m} · ${money(values[i][0])} / ${money(values[i][1])}</p><div class="bar"><i style="width:${100*values[i][0]/max}%"></i></div><div class="bar"><i style="background:#e879a0;width:${100*values[i][1]/max}%"></i></div>`).join('')}</div>`);}
       async function resetPassword(){if(!cloud)return alert('Supabase indisponível');const {error}=await cloud.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:location.origin+location.pathname});alert(error?error.message:'Confira seu e-mail.');}
-      if(cloud) cloud.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')setTimeout(async()=>{const p=prompt('Nova senha (mínimo 12 caracteres)');if(!p||p.length<12)return alert('Senha não alterada.');const {error}=await cloud.auth.updateUser({password:p});alert(error?error.message:'Senha atualizada.');},0);});
+      
       let chatTimer;
       function chatPanel(p,isAdmin){clearInterval(chatTimer);p.innerHTML=`<div class="glass"><h3>Chat</h3>${isAdmin?'<input id="chatEmail" type="email" placeholder="E-mail do cliente">':''}<div id="v6ChatRows"></div><form id="v6ChatForm"><textarea name="message" required maxlength="2000" placeholder="Mensagem"></textarea><button class="primary">Enviar</button></form></div>`;const email=()=>isAdmin?$('chatEmail')?.value.trim():null;async function refresh(){if(!p.querySelector('#v6ChatRows')|| (isAdmin?(!adminAuthorized||tab!=='chat'||$('admin').hidden):$('portal').hidden)){clearInterval(chatTimer);return;}const {data,error}=await cloud.rpc('v6_chat_read',{recipient:email()});const el=p.querySelector('#v6ChatRows');if(el)el.innerHTML=error?esc(error.message):(data||[]).map(x=>`<p><b>${esc(x.sender)}</b> · ${esc(x.created_at)}<br>${esc(x.body)}</p>`).join('');}p.querySelector('form').onsubmit=async e=>{e.preventDefault();const {error}=await cloud.rpc('v6_chat_send',{recipient:email(),message:e.target.elements.message.value});if(error)return alert(error.message);e.target.reset();refresh();};refresh();chatTimer=setInterval(refresh,5000);}
 
@@ -2647,7 +2639,7 @@
 
       // Terminal animado em loop contínuo.
       const lines = [
-        "> Inicializando Durand Business Hub V8...",
+        "> Inicializando Durand Business Hub V9.2...",
         "> Sites e Landing Pages [OK]",
         "> Sistemas sob medida [OK]",
         "> Automação Python [OK]",
@@ -2677,9 +2669,11 @@
         el.innerHTML=(data||[]).map(x=>`<article class="glass"><h3>${esc(x.nome)}</h3><p>${esc(x.descricao)}</p><div class="metric">${money(x.valor)}</div><a href="#contato">Solicitar informações →</a></article>`).join('')||'<p>Novos produtos em breve.</p>';
       }
       v7Catalog();
+      v9catalog();
       terminalTick();
       if ("serviceWorker" in navigator && location.protocol === "https:")
         navigator.serviceWorker.register("./sw.js").catch(console.warn);
     </script>
-  </body>
+  <script src="./client-auth.js"></script>
+</body>
 </html>
