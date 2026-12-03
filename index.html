@@ -400,7 +400,9 @@
       @media(max-width:760px){.founder{grid-template-columns:1fr;gap:20px}.founder-photo{max-width:280px;margin:auto}.founder h2{font-size:26px}}
       @media(prefers-reduced-motion:reduce){.founder-photo img{transition:none}.founder-photo:hover img{transform:none}}
     </style>
-  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d1c14;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style></head>
+  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d1c14;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style><style>
+#softwareRequest{max-height:90dvh;overflow:auto;padding:24px} #softwareRequest h2{margin:8px 0} #softwareRequest .order-summary{background:#ffffff09;border:1px solid #72dfa244;border-radius:14px;padding:14px;margin:12px 0} #softwareRequest input[type=checkbox]{width:auto;margin:0 8px 0 0} #softwareRequest .primary{width:100%;margin-top:12px} #softwareRequest :focus-visible{outline:2px solid #72dfa2;outline-offset:3px} #softwareRequest .order-close{padding:6px 12px} #softwareRequest label{display:block} #softwareRequest .order-status{min-height:1.5em} @media(max-width:480px){#softwareRequest{padding:16px}}
+</style></head>
   <body>
     <header>
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
@@ -528,6 +530,20 @@
         </section>
       </div>
     </main>
+<dialog id="softwareRequest" aria-labelledby="softwareRequestTitle">
+<form id="softwareRequestForm">
+<div class="row between"><span class="tag">SOFTWARES DURAND</span><button type="button" class="order-close" id="softwareRequestClose" aria-label="Fechar">✕</button></div>
+<h2 id="softwareRequestTitle">Solicitar sistema</h2>
+<div class="order-summary"><strong id="softwareRequestName"></strong><div class="metric accent" id="softwareRequestPrice"></div><small id="softwareRequestHint"></small></div>
+<label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+<label>WhatsApp<input name="telefone" type="tel" autocomplete="tel" required maxlength="25" minlength="10"></label>
+<label id="softwarePaymentWrap">Forma de pagamento<select name="pagamento"><option>Pix</option><option>Consultar outras formas</option></select></label>
+<label>Observações (opcional)<textarea name="observacoes" maxlength="1000"></textarea></label>
+<label><input type="checkbox" name="consent" required>Autorizo o uso dos dados informados para atendimento deste pedido.</label>
+<button class="primary" type="submit" id="softwareRequestSend">Enviar solicitação</button>
+<p class="order-status" id="softwareRequestStatus" role="status" aria-live="polite"></p>
+</form></dialog>
     <dialog id="auth">
       <form id="login">
         <h2>Central administrativa</h2>
@@ -2668,7 +2684,7 @@
         try {
           const {data,error}=await cloud.rpc('v7_catalog');
           if(error){el.textContent='Catálogo temporariamente indisponível.';return;}
-          el.innerHTML=(data||[]).map(x=>`<article class="glass"><h3>${esc(x.nome)}</h3><p>${esc(x.descricao)}</p><div class="metric">${money(x.valor)}</div><a href="#contato">Solicitar informações →</a></article>`).join('')||'<p>Novos produtos em breve.</p>';
+          el.innerHTML=(data||[]).map(x=>`<article class="glass"><h3>${esc(x.nome)}</h3><p>${esc(x.descricao)}</p><div class="metric">${money(x.valor)}</div><button type="button" class="primary" data-software-request data-name="${esc(x.nome)}" data-price="${esc(x.valor ?? '')}">Solicitar informações →</button></article>`).join('')||'<p>Novos produtos em breve.</p>';
         } catch (error) {
           el.textContent='Catálogo temporariamente indisponível.';
         }
@@ -2680,5 +2696,57 @@
         navigator.serviceWorker.register("./sw.js").catch(console.warn);
     </script>
   <script src="./client-auth.js"></script>
+<script>
+// Solicitações de software: reutiliza a RPC de orçamento existente.
+(() => {
+ const dialog=document.getElementById('softwareRequest'), form=document.getElementById('softwareRequestForm');
+ const status=document.getElementById('softwareRequestStatus'), send=document.getElementById('softwareRequestSend');
+ let selected=null, busy=false;
+ function openRequest(name, price) {
+  if(busy || dialog.open) return;
+  const value=price==null || String(price).trim()==='' ? null : Number(price);
+  selected={name, price:Number.isFinite(value)&&value>=0?value:null};
+  const free=selected.price===0;
+  form.reset(); status.textContent='';
+  document.getElementById('softwareRequestTitle').textContent=free?'Solicitar sistema gratuito':'Pedido de aquisição';
+  document.getElementById('softwareRequestName').textContent=name;
+  document.getElementById('softwareRequestPrice').textContent=free?'Gratuito':selected.price===null?'Valor a confirmar':money(selected.price);
+  document.getElementById('softwareRequestHint').textContent=free?'Sem cobrança. Nossa equipe entrará em contato.':'O pagamento será combinado com nossa equipe. Nenhuma cobrança é realizada aqui.';
+  document.getElementById('softwarePaymentWrap').hidden=free;
+  send.textContent=free?'Solicitar sistema gratuito':'Enviar pedido';
+  dialog.showModal();
+ }
+ document.getElementById('softwareRequestClose').addEventListener('click',()=>{if(!busy)dialog.close()});
+ dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ // Delegação para os catálogos, inclusive cartões carregados depois da página.
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('button,a'); if(!button)return;
+  if(button.hasAttribute('data-software-request')){e.preventDefault();openRequest(button.dataset.name,button.dataset.price);return;}
+  if(!button.closest('#v9Catalog') || !/solicitar informa[çc][õo]es/i.test(button.textContent))return;
+  const card=button.closest('article'); if(!card)return;
+  const name=card.querySelector('h3,h2')?.textContent.trim(); if(!name)return;
+  const label=card.querySelector('.metric')?.textContent.trim()||'';
+  const match=label.match(/^R\$\s*([\d.]+,\d{2})$/);
+  const price=/^gratuito$/i.test(label)?0:match?Number(match[1].replace(/\./g,'').replace(',','.')):null;
+  e.preventDefault();e.stopImmediatePropagation();openRequest(name,price);
+ },true);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||!selected)return;
+  const data=Object.fromEntries(new FormData(form));
+  const protocol='DTS-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)).toUpperCase();
+  const price=selected.price===0?'Gratuito':selected.price===null?'A confirmar':money(selected.price);
+  const description=['Pedido de software: '+selected.name,'Protocolo: '+protocol,'Valor exibido (sujeito a confirmação): '+price,'E-mail: '+data.email,'WhatsApp: '+data.telefone,'Pagamento: '+(selected.price===0?'Não se aplica':data.pagamento),'Observações: '+(data.observacoes||'Nenhuma'),'Autorização de contato: sim'].join('\n');
+  busy=true;send.disabled=true;status.textContent='Enviando solicitação...';
+  try{
+   if(!cloud)throw new Error('Serviço indisponível. Tente novamente.');
+   const {error}=await cloud.rpc('submit_lead',{payload:{nome:data.nome.trim(),contato:data.email+' / '+data.telefone,servico:'Sistemas sob medida',descricao:description}});
+   if(error)throw error;
+   status.textContent='Solicitação enviada! Protocolo: '+protocol;form.reset();selected=null;
+  }catch(err){status.textContent='Não foi possível enviar. Tente novamente ou fale pelo WhatsApp.';console.warn('Falha no pedido de software',err.message);}
+  finally{busy=false;send.disabled=!selected;}
+ });
+ dialog.addEventListener('close',()=>{selected=null;send.disabled=false;});
+})();
+</script>
 </body>
 </html>
