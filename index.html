@@ -218,6 +218,15 @@
         background: #0009;
         backdrop-filter: blur(5px);
       }
+      .contact-dialog {
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 24px;
+      }
+      #lead input[type="checkbox"] {
+        width: auto;
+        margin: 0 8px 0 0;
+      }
       [hidden] {
         display: none !important;
       }
@@ -402,7 +411,8 @@
     </style>
   <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d1c14;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style><style>
 #softwareRequest{max-height:90dvh;overflow:auto;padding:24px} #softwareRequest h2{margin:8px 0} #softwareRequest .order-summary{background:#ffffff09;border:1px solid #72dfa244;border-radius:14px;padding:14px;margin:12px 0} #softwareRequest input[type=checkbox]{width:auto;margin:0 8px 0 0} #softwareRequest .primary{width:100%;margin-top:12px} #softwareRequest :focus-visible{outline:2px solid #72dfa2;outline-offset:3px} #softwareRequest .order-close{padding:6px 12px} #softwareRequest label{display:block} #softwareRequest .order-status{min-height:1.5em} @media(max-width:480px){#softwareRequest{padding:16px}}
-</style><style>
+</style>
+<style>
 /* DURAND STORE: mesma página, modo de apresentação independente. */
 .store-only{display:none} body.store-mode .store-only{display:block}
 body.store-mode #site > section:not(#catalogo):not(#storeHero),body.store-mode #assistant{display:none!important}
@@ -411,13 +421,14 @@ body.store-mode #catalogo{margin-top:20px} body.store-mode #storeHero{margin:15p
 body.store-mode #catalogo .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:16px}
 body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} body.store-mode #catalogo article button{margin-top:auto}
 .store-link{font-weight:700;color:#72dfa2}.store-count{margin:12px 0}.store-empty{padding:20px}
-</style></head>
+</style>
+</head>
   <body>
     <header>
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
-      <nav><a class="store-link" href="?loja=1" target="_blank" rel="noopener">🛒 Loja virtual</a>
+      <nav><a class="store-link" href="?loja=1" target="_blank" rel="noopener">Loja virtual</a>
         <a href="#servicos" onclick="site()">Serviços</a
-        ><a href="#sobre" onclick="site()">Sobre</a><a href="#contato" onclick="site()">Orçamento</a
+        ><a href="#sobre" onclick="site()">Sobre</a><button type="button" class="primary" onclick="openLeadDialog()">Orçamento</button
         ><button type="button" onclick="portal()">Portal do cliente</button
         ><button type="button" onclick="admin()">Central de gestão ↗</button>
       </nav>
@@ -433,7 +444,7 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
             Sistemas, sites, automações e aplicativos desenvolvidos para
             simplificar processos e impulsionar negócios.
           </p>
-          <a href="#contato" class="button primary">Solicitar orçamento</a>
+          <a href="#contato" class="button primary" onclick="openLeadDialog()">Solicitar orçamento</a>
           <a href="#servicos">Conhecer soluções →</a>
         </div>
         <div class="glass">
@@ -457,7 +468,7 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
         </div>
       </section>
       <section id="storeHero" class="glass store-only"><span class="tag">DURAND STORE / SOFTWARES OFICIAIS</span><h1>Soluções para <span class="accent">seu dia a dia.</span></h1><p>Conheça nossos sistemas gratuitos e pagos. Escolha seu software e envie sua solicitação diretamente à nossa equipe.</p><a href="./index.html">← Voltar ao site institucional</a></section>
-<section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><a class="button primary" id="openStore" href="?loja=1" target="_blank" rel="noopener">🛒 Acessar loja virtual</a><div class="store-only"><div class="store-tools"><input id="storeSearch" type="search" placeholder="Pesquisar sistemas..." aria-label="Pesquisar sistemas"><select id="storeFilter" aria-label="Filtrar por preço"><option value="all">Todos os sistemas</option><option value="free">Gratuitos</option><option value="paid">Pagos</option></select></div><p id="storeCount" class="store-count" role="status"></p><p id="storeEmpty" class="store-empty" hidden>Nenhum sistema corresponde ao filtro.</p></div><div class="grid" id="v9Catalog"></div><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
+<section id="catalogo" class="store-only"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="store-tools"><input id="storeSearch" type="search" placeholder="Pesquisar sistemas..." aria-label="Pesquisar sistemas"><select id="storeFilter" aria-label="Filtrar por preço"><option value="all">Todos os sistemas</option><option value="free">Gratuitos</option><option value="paid">Pagos</option></select></div><p id="storeCount" class="store-count" role="status"></p><p id="storeEmpty" class="store-empty" hidden>Nenhum sistema corresponde ao filtro.</p><div class="grid" id="v9Catalog"></div><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
       <section id="servicos">
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
@@ -472,33 +483,54 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
           <p>Transformo ideias em soluções tecnológicas, desenvolvendo sistemas sob medida, sites, aplicativos Android e automações para simplificar processos e ajudar negócios a crescer.</p>
           <div class="row founder-skills"><span>Python</span><span>Web</span><span>Android</span><span>Automação</span></div>
           <p>Tecnologia, inovação e compromisso com você.</p>
-          <a class="button primary" href="#contato">Vamos conversar</a>
+          <a class="button primary" href="#contato" onclick="openLeadDialog()">Vamos conversar</a>
         </div>
       </section>
       <section id="contato" class="glass">
         <h2>Vamos construir seu projeto?</h2>
-        <form id="lead">
-          <div class="grid">
-            <label>Nome<input type="text" name="nome" required></label
-            ><label
-              >Contato (e-mail ou telefone)<input type="text" name="contato" required
-            ></label>
-          </div>
-          <label
-            >Serviço<select name="servico" id="serviceSelect"></select></label
-          ><label
-            >Conte sobre seu projeto<textarea
-              name="descricao"
-              required
-            ></textarea></label
-          ><button type="submit" class="primary">Registrar solicitação</button>
-          <p id="leadmsg">
-            Nesta versão demonstrativa, a solicitação fica salva neste
-            navegador.
-          </p>
-        </form>
+        <p>Conte sua ideia e receba uma estimativa personalizada para o seu orçamento.</p>
+        <button type="button" class="primary" onclick="openLeadDialog()">Solicitar orçamento</button>
       </section>
     </main>
+    <dialog id="leadDialog" class="contact-dialog" aria-labelledby="leadTitle">
+      <form id="lead">
+        <div class="row between">
+          <span class="tag">CONTATO E ORÇAMENTO</span>
+          <button type="button" onclick="document.getElementById('leadDialog').close()" aria-label="Fechar formulário">✕</button>
+        </div>
+        <h2 id="leadTitle">Vamos construir seu projeto?</h2>
+        <p>Preencha os dados para nossa equipe entender sua necessidade e preparar uma estimativa.</p>
+        <div class="grid">
+          <label>Nome completo<input type="text" name="nome" autocomplete="name" maxlength="120" required></label>
+          <label>E-mail ou telefone<input type="text" name="contato" autocomplete="email" maxlength="160" required></label>
+        </div>
+        <label>Serviço<select name="servico" id="serviceSelect" required></select></label>
+        <label>Faixa de orçamento
+          <select name="orcamento_estimado" required>
+            <option value="" selected disabled>Selecione uma faixa</option>
+            <option>Até R$ 500</option>
+            <option>R$ 500 a R$ 2.000</option>
+            <option>R$ 2.000 a R$ 5.000</option>
+            <option>R$ 5.000 a R$ 10.000</option>
+            <option>Acima de R$ 10.000</option>
+            <option>Ainda não definido</option>
+          </select>
+        </label>
+        <label>Prazo desejado
+          <select name="prazo" required>
+            <option value="" selected disabled>Selecione uma previsão</option>
+            <option>O quanto antes</option>
+            <option>Em até 30 dias</option>
+            <option>Em 1 a 3 meses</option>
+            <option>Sem prazo definido</option>
+          </select>
+        </label>
+        <label>Conte sobre seu projeto<textarea name="descricao" maxlength="2000" required></textarea></label>
+        <label><input type="checkbox" name="consentimento" value="sim" required>Autorizo o uso destes dados para retorno sobre esta solicitação.</label>
+        <button type="submit" class="primary">Enviar solicitação</button>
+        <p id="leadmsg" role="status" aria-live="polite">Sua solicitação será enviada à equipe.</p>
+      </form>
+    </dialog>
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
@@ -586,7 +618,7 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V9</footer>
+    <footer>© Durand Tech Systen · Todos os direitos reservados</footer>
     <dialog id="modal">
       <form id="editor">
         <h2 id="modalTitle">Registro</h2>
@@ -2143,33 +2175,58 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
       $("services").innerHTML = services
         .map(
           ([n, v]) =>
-            `<article class="glass"><span class="accent">◈</span><h3>${n}</h3><p>A partir de</p><div class="metric">${money(v)}</div>${n.startsWith("Suporte") ? "<small>Mensal · R$ 89,90/hora · R$ 100 por atendimento</small>" : ""}<p><a href="#contato" onclick="$('serviceSelect').value='${n}'">Solicitar →</a></p></article>`,
+            `<article class="glass"><span class="accent">◈</span><h3>${n}</h3><p>A partir de</p><div class="metric">${money(v)}</div>${n.startsWith("Suporte") ? "<small>Mensal · R$ 89,90/hora · R$ 100 por atendimento</small>" : ""}<p><a href="#contato" onclick="openLeadDialog('${n}')">Solicitar →</a></p></article>`,
         )
         .join("");
       $("serviceSelect").innerHTML = services
         .map(([n]) => `<option>${n}</option>`)
         .join("");
+      function openLeadDialog(service) {
+        site();
+        if (service && services.some(([name]) => name === service))
+          $("serviceSelect").value = service;
+        if (!$("leadDialog").open) $("leadDialog").showModal();
+      }
       $("lead").onsubmit = async (e) => {
         e.preventDefault();
-        if (cloud) {
-          const data = Object.fromEntries(new FormData(e.target));
-          const { error } = await cloud.rpc("submit_lead", { payload: data });
-          $("leadmsg").textContent = error
-            ? "Falha no envio: " + error.message
-            : "Solicitação enviada com sucesso.";
-          if (!error) e.target.reset();
-          return;
-        }
-        db.orcamentos.push({
-          ...Object.fromEntries(new FormData(e.target)),
-          id: uid(),
-          valor: 0,
-          status: "Pendente",
-        });
-        if (save()) {
+        const form = e.currentTarget;
+        const submit = form.querySelector('button[type="submit"]');
+        const values = Object.fromEntries(new FormData(form));
+        const payload = {
+          nome: values.nome.trim(),
+          contato: values.contato.trim(),
+          servico: values.servico,
+          descricao: [
+            values.descricao.trim(),
+            `Faixa de orçamento: ${values.orcamento_estimado}`,
+            `Prazo desejado: ${values.prazo}`,
+          ].join("\n\n"),
+        };
+        submit.disabled = true;
+        $("leadmsg").textContent = "Enviando solicitação...";
+        try {
+          if (cloud) {
+            const { error } = await cloud.rpc("submit_lead", { payload });
+            if (error) throw error;
+            $("leadmsg").textContent = "Solicitação enviada com sucesso.";
+          } else {
+            db.orcamentos.push({
+              ...payload,
+              id: uid(),
+              valor: 0,
+              status: "Pendente",
+            });
+            if (!save()) throw new Error("Não foi possível salvar a solicitação.");
+            $("leadmsg").textContent =
+              "Solicitação registrada neste navegador. Nenhum envio externo foi realizado.";
+          }
+          form.reset();
+        } catch (error) {
           $("leadmsg").textContent =
-            "Solicitação registrada neste navegador. Nenhum envio externo foi realizado.";
-          e.target.reset();
+            "Não foi possível enviar a solicitação. Tente novamente.";
+          console.warn("Falha no envio do orçamento", error);
+        } finally {
+          submit.disabled = false;
         }
       };
       function site() {
@@ -2763,7 +2820,6 @@ body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} bo
 (()=>{
  if(new URLSearchParams(location.search).get('loja')!=='1')return;
  document.body.classList.add('store-mode');document.title='Durand Store | Durand Tech Systen';
- document.getElementById('openStore').hidden=true;
  document.querySelectorAll('header nav a[href^="#"]').forEach(a=>{a.href='./index.html'+a.getAttribute('href');a.removeAttribute('onclick');});
  const search=document.getElementById('storeSearch'),filter=document.getElementById('storeFilter');
  const count=document.getElementById('storeCount'),empty=document.getElementById('storeEmpty');
