@@ -402,11 +402,20 @@
     </style>
   <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d1c14;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style><style>
 #softwareRequest{max-height:90dvh;overflow:auto;padding:24px} #softwareRequest h2{margin:8px 0} #softwareRequest .order-summary{background:#ffffff09;border:1px solid #72dfa244;border-radius:14px;padding:14px;margin:12px 0} #softwareRequest input[type=checkbox]{width:auto;margin:0 8px 0 0} #softwareRequest .primary{width:100%;margin-top:12px} #softwareRequest :focus-visible{outline:2px solid #72dfa2;outline-offset:3px} #softwareRequest .order-close{padding:6px 12px} #softwareRequest label{display:block} #softwareRequest .order-status{min-height:1.5em} @media(max-width:480px){#softwareRequest{padding:16px}}
+</style><style>
+/* DURAND STORE: mesma página, modo de apresentação independente. */
+.store-only{display:none} body.store-mode .store-only{display:block}
+body.store-mode #site > section:not(#catalogo):not(#storeHero),body.store-mode #assistant{display:none!important}
+body.store-mode #catalogo{margin-top:20px} body.store-mode #storeHero{margin:15px 0 24px}
+.store-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.store-tools input{flex:1;min-width:180px;margin:0}.store-tools select{width:auto;margin:0}
+body.store-mode #catalogo .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:16px}
+body.store-mode #catalogo article{display:flex;flex-direction:column;gap:8px} body.store-mode #catalogo article button{margin-top:auto}
+.store-link{font-weight:700;color:#72dfa2}.store-count{margin:12px 0}.store-empty{padding:20px}
 </style></head>
   <body>
     <header>
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
-      <nav>
+      <nav><a class="store-link" href="?loja=1" target="_blank" rel="noopener">🛒 Loja virtual</a>
         <a href="#servicos" onclick="site()">Serviços</a
         ><a href="#sobre" onclick="site()">Sobre</a><a href="#contato" onclick="site()">Orçamento</a
         ><button type="button" onclick="portal()">Portal do cliente</button
@@ -447,7 +456,8 @@
           <pre id="terminal" aria-hidden="true" class="terminal"></pre>
         </div>
       </section>
-      <section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="grid" id="v9Catalog"></div><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
+      <section id="storeHero" class="glass store-only"><span class="tag">DURAND STORE / SOFTWARES OFICIAIS</span><h1>Soluções para <span class="accent">seu dia a dia.</span></h1><p>Conheça nossos sistemas gratuitos e pagos. Escolha seu software e envie sua solicitação diretamente à nossa equipe.</p><a href="./index.html">← Voltar ao site institucional</a></section>
+<section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><a class="button primary" id="openStore" href="?loja=1" target="_blank" rel="noopener">🛒 Acessar loja virtual</a><div class="store-only"><div class="store-tools"><input id="storeSearch" type="search" placeholder="Pesquisar sistemas..." aria-label="Pesquisar sistemas"><select id="storeFilter" aria-label="Filtrar por preço"><option value="all">Todos os sistemas</option><option value="free">Gratuitos</option><option value="paid">Pagos</option></select></div><p id="storeCount" class="store-count" role="status"></p><p id="storeEmpty" class="store-empty" hidden>Nenhum sistema corresponde ao filtro.</p></div><div class="grid" id="v9Catalog"></div><div class="grid" id="v7Catalog"><p>Carregando catálogo...</p></div></section>
       <section id="servicos">
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
@@ -2748,5 +2758,31 @@
  dialog.addEventListener('close',()=>{selected=null;send.disabled=false;});
 })();
 </script>
-</body>
+<script>
+// Loja virtual: usa os cartões originais, sem duplicar consultas ou pedidos.
+(()=>{
+ if(new URLSearchParams(location.search).get('loja')!=='1')return;
+ document.body.classList.add('store-mode');document.title='Durand Store | Durand Tech Systen';
+ document.getElementById('openStore').hidden=true;
+ document.querySelectorAll('header nav a[href^="#"]').forEach(a=>{a.href='./index.html'+a.getAttribute('href');a.removeAttribute('onclick');});
+ const search=document.getElementById('storeSearch'),filter=document.getElementById('storeFilter');
+ const count=document.getElementById('storeCount'),empty=document.getElementById('storeEmpty');
+ const roots=['v9Catalog','v7Catalog'].map(id=>document.getElementById(id));
+ const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ function price(card){
+  const raw=card.querySelector('[data-price]')?.dataset.price;
+  if(raw!=null&&raw.trim()!==''&&Number.isFinite(Number(raw)))return Number(raw);
+  const text=card.querySelector('.metric')?.textContent||'';
+  if(/gratuito|grátis/i.test(text))return 0;
+  const m=text.match(/R\$\s*([\d.]+,\d{2})/);return m?Number(m[1].replace(/\./g,'').replace(',','.')):null;
+ }
+ function update(){
+  const cards=roots.flatMap(root=>Array.from(root.querySelectorAll('article')));let visible=0;
+  for(const card of cards){const p=price(card);const matches=norm(card.textContent).includes(norm(search.value))&&(filter.value==='all'||(filter.value==='free'&&p===0)||(filter.value==='paid'&&p!==null&&p>0));card.hidden=!matches;if(matches)visible++;}
+  count.textContent=cards.length?`${visible} de ${cards.length} sistemas exibidos`: 'Aguardando catálogo…';empty.hidden=!cards.length||visible>0;
+ }
+ search.addEventListener('input',update);filter.addEventListener('change',update);
+ roots.forEach(root=>new MutationObserver(update).observe(root,{childList:true,subtree:true,characterData:true}));update();
+})();
+</script></body>
 </html>
