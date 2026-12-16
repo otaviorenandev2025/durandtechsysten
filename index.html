@@ -399,15 +399,17 @@
       @media(max-width:760px){.founder{grid-template-columns:1fr;gap:20px}.founder-photo{max-width:280px;margin:auto}.founder h2{font-size:26px}}
       @media(prefers-reduced-motion:reduce){.founder-photo img{transition:none}.founder-photo:hover img{transform:none}}
     </style>
-  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101827;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style></head>
+  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101827;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style><style>[data-filter][aria-pressed="true"]{background:#075985;color:white}#storeView .grid{margin-top:24px}#storeView{min-height:65vh}</style></head>
   <body>
     <header>
       <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
       <nav>
-        <a href="#servicos" onclick="site()">Serviços</a
-        ><a href="#sobre" onclick="site()">Sobre</a><a href="#contato" onclick="site()">Orçamento</a
-        ><button type="button" onclick="portal()">Portal do cliente</button
-        ><button type="button" onclick="admin()">Central de gestão ↗</button>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#loja" id="storeNav">Loja virtual</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Orçamento</a>
+        <button type="button" id="openManagement">Central de gestão ↗</button>
       </nav>
     </header>
     <main id="site" aria-label="Site institucional">
@@ -444,14 +446,14 @@
           <pre id="terminal" aria-hidden="true" class="terminal"></pre>
         </div>
       </section>
-      <section id="catalogo"><span class="tag">SOFTWARES DURAND</span><h2>Conheça nossos produtos</h2><div class="grid" id="v9Catalog"></div></section>
+    <section id="loja" aria-label="Loja virtual"><span class="tag">DURAND TECH SYSTEN</span><h2>Loja virtual</h2><p>Conheça nossos softwares gratuitos e pagos.</p><div class="row"><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="free" aria-pressed="false">Gratuitos</button><button type="button" data-filter="paid" aria-pressed="false">Pagos</button><button type="button" id="refreshStore">Atualizar catálogo</button></div><div class="grid" id="v9Catalog" aria-live="polite"></div></section>
       <section id="servicos">
         <span class="tag">NOSSAS SOLUÇÕES</span>
         <h2>Tecnologia para cada desafio.</h2>
         <div class="grid" id="services"></div>
       </section>
       <section id="sobre" class="glass founder" aria-labelledby="founder-title">
-        <div class="founder-photo"><img src="./fundador.webp" alt="Retrato profissional do fundador da Durand Tech Systen" width="720" height="960" loading="lazy" decoding="async"></div>
+        <div class="founder-photo"><img src="fundador.webp" alt="Retrato profissional do fundador da Durand Tech Systen" width="720" height="960" loading="lazy" decoding="async"></div>
         <div>
           <span class="tag">CONHEÇA O FUNDADOR</span>
           <h2 id="founder-title">Otávio Renan Durand Rosa</h2>
@@ -485,13 +487,14 @@
         </form>
       </section>
     </main>
+
     <main id="admin" aria-label="Central de gestão" hidden>
       <div class="row between">
         <div>
           <span class="tag">WORKSPACE / V10</span>
           <h2>Central de gestão</h2>
         </div>
-        <button type="button" onclick="site()">Voltar ao site</button>
+        <button type="button" onclick="showSite()">Voltar ao site</button>
         <button type="button" onclick="logout()">Sair da administração</button>
       </div>
       <div class="layout">
@@ -510,7 +513,19 @@
       ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
       <button type="button" onclick="contactWA()">WhatsApp</button>
     </section>
-    <footer>© Durand Tech Systen · Business Hub V10</footer>
+    <footer>© Durand Tech Systen · Business Hub V10.3</footer>
     
     
-<dialog id="auth"><form id="login"><h2>Central administrativa</h2><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Entrar</button><button type="button" onclick="document.getElementById('auth').close()">Cancelar</button><p id="loginmsg" role="status"></p></form></dialog><script src="store.js"></script></body></html>
+<dialog id="auth"><form id="login"><h2 id="loginTitle">Central administrativa</h2><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><div id="setupFields" hidden><label>Código de configuração (Vercel)<input id="setupCode" type="password" autocomplete="off"></label><label>Confirmar senha mestra<input id="confirmPassword" type="password" autocomplete="new-password"></label></div><button id="loginSubmit" class="primary">Entrar</button><button type="button" onclick="document.getElementById('auth').close()">Cancelar</button><p id="loginmsg" role="status"></p></form></dialog><script>
+const $=id=>document.getElementById(id), money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), wa=t=>'https://wa.me/5553997073648?text='+encodeURIComponent(t);
+const services=[['Sites e Landing Pages',990],['Sistemas sob medida',3500],['Automações e Python',3800],['Aplicativos Android',3800],['Suporte e manutenção',150]];
+function el(tag,text,root){const e=document.createElement(tag);if(text)e.textContent=text;if(root)root.append(e);return e;}function btn(root,text,fn){const b=el('button',text,root);b.type='button';b.onclick=async()=>{try{await fn();}catch(e){alert(e.message);}};return b;}function link(root,text,url){const a=el('a',text,root);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+async function api(action,body){const r=await fetch('/api/store?action='+action,{cache:'no-store',...(body!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});let data;try{data=await r.json();}catch{throw Error('API indisponível (HTTP '+r.status+'). Confira o deploy e a pasta api na Vercel.');}if(!r.ok)throw Error(data.error||'Falha na operação');return data;}
+function showSite(){location.hash='inicio';route();}function route(){$('site').hidden=false;$('admin').hidden=true;$('assistant').hidden=false;catalog();const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}window.addEventListener('hashchange',route);async function openManagement(){$('login').reset();$('loginmsg').textContent='Consultando configuração...';$('loginSubmit').disabled=true;$('auth').showModal();try{const x=await api('status');$('login').dataset.setup=String(!x.configured);$('setupFields').hidden=x.configured;$('setupCode').required=!x.configured;$('confirmPassword').required=!x.configured;$('loginTitle').textContent=x.configured?'Central administrativa':'Cadastrar senha mestra';$('loginSubmit').textContent=x.configured?'Entrar':'Cadastrar senha';$('loginmsg').textContent='';$('loginSubmit').disabled=false;}catch(e){$('loginmsg').textContent=e.message;}}async function logout(){await api('logout',{});$('panel').replaceChildren();showSite();}
+$('openManagement').addEventListener('click',openManagement);
+$('login').onsubmit=async e=>{e.preventDefault();try{const password=e.target.password.value;if(e.target.dataset.setup==='true'){if(password!==$('confirmPassword').value)throw Error('As senhas não coincidem.');await api('setup',{password,code:$('setupCode').value});}await api('login',{password});e.target.reset();await panel();$('auth').close();$('site').hidden=true;$('assistant').hidden=true;$('admin').hidden=false;}catch(err){$('loginmsg').textContent=err.message;}};
+let storeFilter="all", catalogRequest=0;document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{storeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));catalog();});$("refreshStore").onclick=catalog;async function catalog(){const request=++catalogRequest;const root=$('v9Catalog');root.textContent='Carregando...';try{const all=await api('catalog');if(request!==catalogRequest)return;const rows=all.filter(p=>storeFilter==='all'||(storeFilter==='free'?Number(p.price)===0:Number(p.price)>0));root.replaceChildren();if(!rows.length)el('p','Nenhum software publicado nesta categoria.',root);for(const p of rows){const a=el('article','',root);a.className='glass';if(p.image){const i=el('img','',a);i.className='v92-shot';i.src=p.image;i.alt='Captura do software';i.loading='lazy';}el('h3',p.name,a);el('p',p.description,a);el('p','Versão '+p.version+' · '+(p.price?money(p.price):'Gratuito'),a);link(a,p.price?'Comprar pelo WhatsApp':'Solicitar informações',wa('Olá! Tenho interesse em '+p.name+' ('+p.version+').'));if(!p.price&&p.download){el('p','',a);link(a,'Baixar software',p.download);}}}catch(e){if(request===catalogRequest)root.textContent=e.message;}}
+async function panel(){const rows=await api('admin');$('side').textContent='Loja virtual · '+rows.length+' produtos';const root=$('panel');root.replaceChildren();const f=el('form','',root);f.className='glass';el('h2','Cadastrar ou editar software',f);const fields=[['name','Nome'],['description','Descrição'],['version','Versão'],['price','Preço (0 = gratuito)'],['image','URL HTTPS da imagem'],['download','URL HTTPS de download gratuito']];for(const [key,label] of fields){const l=el('label',label,f);const i=el(key==='description'?'textarea':'input','',l);i.name=key;if(key==='price'){i.type='number';i.min='0';i.step='0.01';i.value='0';}if(key==='name')i.required=true;}const l=el('label','Publicar ',f), c=el('input','',l);c.type='checkbox';c.name='published';c.checked=true;const save=el('button','Salvar software',f);save.className='primary';let id='';btn(f,'Novo cadastro',()=>{id='';f.reset();});f.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{await api('save',{...Object.fromEntries(new FormData(f)),id,published:c.checked});await panel();}catch(err){alert(err.message);}finally{save.disabled=false;}};for(const p of rows){const a=el('article','',root);a.className='glass';el('h3',p.name,a);el('p',money(p.price)+' · '+(p.published?'Publicado':'Oculto'),a);btn(a,'Editar',()=>{id=p.id;for(const [key] of fields)f.elements[key].value=p[key]??'';c.checked=p.published;f.scrollIntoView();});btn(a,'Excluir',async()=>{if(confirm('Excluir este software?')){await api('delete',{id:p.id});await panel();}});}}
+for(const [name,price] of services){const a=el('article','',$('services'));a.className='glass';el('h3',name,a);el('p','A partir de '+money(price),a);for(const id of ['serviceSelect','chatservice'])el('option',name,$(id));}function contactWA(){window.open(wa('Olá! Gostaria de orçamento para '+$('chatservice').value),'_blank','noopener,noreferrer');}function chatQuote(){el('p',$('chatservice').value+': a partir de '+money(services.find(x=>x[0]===$('chatservice').value)[1]),$('chatlog'));} $('lead').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));window.open(wa(`Orçamento\nNome: ${x.nome}\nContato: ${x.contato}\nServiço: ${x.servico}\nProjeto: ${x.descricao}`),'_blank','noopener,noreferrer');};$('terminal').textContent='> DURAND TECH SYSTEN [ONLINE]\n> Loja virtual V10.3\n> Desenvolvimento • Automação • Suporte';route();if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
+
+</script></body></html>
