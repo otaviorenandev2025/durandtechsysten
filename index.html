@@ -1,531 +1,114 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="icon" type="image/png" href="./icon-192.png">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#080d19">
-    <title>Durand Tech Systen |A sua parceira digital</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        color: #edf5ff;
-        background:
-          radial-gradient(ellipse at 15% 10%, #233064 0, transparent 40%),
-          radial-gradient(ellipse at 90% 45%, #302052 0, transparent 45%),
-          #080d19;
-        background-attachment: fixed;
-        font:
-          15px system-ui,
-          sans-serif;
-      }
-      a {
-        color: #8ce9ff;
-        text-decoration: none;
-      }
-      button,
-      input,
-      select,
-      textarea {
-        font: inherit;
-      }
-      button {
-        cursor: pointer;
-        border: 1px solid #ffffff24;
-        border-radius: 12px;
-        padding: 12px 18px;
-        background: #ffffff0c;
-        color: inherit;
-      }
-      button:hover {
-        background: #ffffff20;
-      }
-      button.primary {
-        background: linear-gradient(110deg, #315edb, #784bd8);
-        border: 0;
-      }
-      a.button.primary {
-        display: inline-block;
-        cursor: pointer;
-        border: 0;
-        border-radius: 12px;
-        padding: 12px 18px;
-        color: white;
-        background: linear-gradient(110deg, #315edb, #784bd8);
-      }
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 18px 6%;
-        background: #080d19bb;
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid #ffffff18;
-      }
-      nav {
-        display: flex;
-        gap: 18px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      .brand {
-        font-weight: 800;
-        letter-spacing: 2px;
-      }
-      .brand span {
-        color: #75e4ff;
-      }
-      main {
-        max-width: 1200px;
-        margin: auto;
-        padding: 30px 24px;
-      }
-      section {
-        margin: 35px 0 65px;
-      }
-      .glass {
-        background: linear-gradient(135deg, #ffffff10, #ffffff05);
-        border: 1px solid #ffffff20;
-        border-radius: 22px;
-        padding: 24px;
-        backdrop-filter: blur(18px);
-        box-shadow: 0 16px 55px #0003;
-      }
-      .hero {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 35px;
-        align-items: center;
-        min-height: 480px;
-      }
-      h1 {
-        font-size: clamp(38px, 6vw, 76px);
-        line-height: 1.03;
-        letter-spacing: -3px;
-        margin: 20px 0;
-      }
-      h2 {
-        font-size: 30px;
-      }
-      h3 {
-        margin-top: 0;
-      }
-      p,
-      small {
-        color: #aabbd2;
-        line-height: 1.7;
-      }
-      .accent {
-        color: #80dfff;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 16px;
-      }
-      .metric {
-        font-size: 28px;
-        font-weight: 700;
-        margin: 12px 0;
-      }
-      .tag {
-        color: #82e9cf;
-        font-size: 12px;
-        letter-spacing: 2px;
-      }
-      .bar {
-        height: 10px;
-        border-radius: 20px;
-        background: #ffffff10;
-        overflow: hidden;
-        margin: 10px 0;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        background: linear-gradient(90deg, #5b75ff, #70e8df);
-        border-radius: 20px;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ffffff25;
-        border-radius: 10px;
-        background: #10182a;
-        color: white;
-        margin: 6px 0 14px;
-      }
-      label {
-        color: #bdcce0;
-      }
-      textarea {
-        min-height: 90px;
-      }
-      footer {
-        text-align: center;
-        padding: 30px;
-        color: #93a4bc;
-      }
-      .layout {
-        display: grid;
-        grid-template-columns: 200px 1fr;
-        gap: 20px;
-      }
-      .side button {
-        display: block;
-        width: 100%;
-        text-align: left;
-        margin: 8px 0;
-      }
-      .side button.active {
-        background: #535ac94a;
-      }
-      .scroll {
-        overflow: auto;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        white-space: nowrap;
-      }
-      td,
-      th {
-        text-align: left;
-        padding: 12px;
-        border-bottom: 1px solid #ffffff14;
-      }
-      th {
-        color: #aabbd2;
-      }
-      dialog {
-        color: white;
-        background: #111a2c;
-        border: 1px solid #ffffff30;
-        border-radius: 20px;
-        width: min(540px, 95vw);
-      }
-      dialog::backdrop {
-        background: #0009;
-        backdrop-filter: blur(5px);
-      }
-      [hidden] {
-        display: none !important;
-      }
-      .row {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-      .between {
-        justify-content: space-between;
-      }
-      .danger {
-        color: #ff9da9;
-      }
-      .chart {
-        display: flex;
-        align-items: end;
-        gap: 12px;
-        height: 150px;
-      }
-      .chart div {
-        flex: 1;
-        text-align: center;
-        font-size: 11px;
-        color: #aabbd2;
-      }
-      .chart i {
-        display: block;
-        background: linear-gradient(#79dfff, #6554da);
-        border-radius: 8px 8px 0 0;
-        margin-bottom: 8px;
-      }
-      @media (max-width: 760px) {
-        .hero,
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .side {
-          display: flex;
-          overflow: auto;
-        }
-        .side button {
-          width: auto;
-          white-space: nowrap;
-        }
-        header {
-          position: static;
-          flex-wrap: wrap;
-          gap: 15px;
-        }
-        main {
-          padding: 15px;
-        }
-        .glass {
-          padding: 16px;
-        }
-      }
-      .hero .glass {
-        box-shadow: 0 0 65px #6554da33;
-      }
-      .glass {
-        transition:
-          transform 0.2s,
-          border-color 0.2s;
-      }
-      .glass:hover {
-        border-color: #80dfff55;
-      }
-      .side {
-        align-self: start;
-        position: sticky;
-        top: 95px;
-      }
-      @media (max-width: 760px) {
-        .side {
-          position: static;
-        }
-      }
-      .chatlog {
-        max-height: 250px;
-        overflow: auto;
-      }
-      .terminal {
-        color: #82e9cf;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        min-height: 15em;
-        font: 12px/1.5 Consolas, monospace;
-      }
-      .terminal::after {
-        content: "▌";
-        animation: terminalBlink 1s steps(1) infinite;
-      }
-      @keyframes terminalBlink { 50% { opacity: 0; } }
-      @media (prefers-reduced-motion: reduce) {
-        .terminal::after { animation: none; }
-      }
-      .bar i.wide {
-        width: 85%;
-      }
-      .bar i.medium {
-        width: 62%;
-      }
-      .assistant-panel {
-        max-width: 700px;
-        margin: 20px auto;
-      }
-      .pix-dialog {
-        text-align: center;
-        max-width: 390px;
-      }
-      .pix-canvas {
-        width: 100%;
-        max-width: 320px;
-        height: auto;
-        image-rendering: pixelated;
-        margin: 16px auto;
-        display: block;
-      }
-      .notice {
-        color: #f7d78b;
-      }
-      .kanban {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(210px, 1fr));
-        gap: 12px;
-        overflow: auto;
-      }
-      .lane {
-        margin: 0;
-        padding: 14px;
-        min-height: 280px;
-      }
-      .deal {
-        background: #ffffff0b;
-        border: 1px solid #ffffff20;
-        padding: 12px;
-        border-radius: 12px;
-        margin: 12px 0;
-      }
-      .deal button {
-        padding: 6px 9px;
-      }
-      .layout > * {
-        min-width: 0;
-      }
-      @media print {
-        header,
-        .side,
-        button,
-        #reportMonth {
-          display: none !important;
-        }
-        body {
-          background: white;
-          color: black;
-        }
-        .layout {
-          display: block;
-        }
-        .glass {
-          background: white;
-          color: black;
-          box-shadow: none;
-        }
-        small,
-        p {
-          color: #333;
-        }
-      }
-    
-      /* Apresentação do fundador */
-      #sobre {scroll-margin-top: 100px;}
-      .founder {display:grid;grid-template-columns:minmax(180px,290px) 1fr;gap:36px;align-items:center;}
-      .founder-photo {padding:3px;border-radius:24px;background:linear-gradient(135deg,#80dfff,#784bd8);box-shadow:0 0 35px #6554da55;overflow:hidden;}
-      .founder-photo img {display:block;width:100%;height:auto;border-radius:21px;transition:transform .35s ease;}
-      .founder-photo:hover img {transform:scale(1.025);}
-      .founder-skills span {border:1px solid #80dfff44;border-radius:20px;padding:7px 12px;color:#80dfff;}
-      @media(max-width:760px){.founder{grid-template-columns:1fr;gap:20px}.founder-photo{max-width:280px;margin:auto}.founder h2{font-size:26px}}
-      @media(prefers-reduced-motion:reduce){.founder-photo img{transition:none}.founder-photo:hover img{transform:none}}
-    </style>
-  <style>.v92-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101827;border-radius:12px;margin:0 0 12px}.v92-shot[hidden]{display:none}#v9Catalog article{overflow:hidden}</style><style>[data-filter][aria-pressed="true"]{background:#075985;color:white}#storeView .grid{margin-top:24px}#storeView{min-height:65vh}</style></head>
-  <body>
-    <header>
-      <div class="brand">◈ DURAND <span>TECH</span> SYSTEN</div>
-      <nav>
-        <a href="#inicio">Início</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#loja" id="storeNav">Loja virtual</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#contato">Orçamento</a>
-        <button type="button" id="openManagement">Central de gestão ↗</button>
-      </nav>
-    </header>
-    <main id="site" aria-label="Site institucional">
-      <section class="hero">
-        <div>
-          <span class="tag">● TECNOLOGIA SOB MEDIDA</span>
-          <h1>
-            Transformamos ideias em <span class="accent">tecnologia.</span>
-          </h1>
-          <p>
-            Sistemas, sites, automações e aplicativos desenvolvidos para
-            simplificar processos e impulsionar negócios.
-          </p>
-          <a href="#contato" class="button primary">Solicitar orçamento</a>
-          <a href="#servicos">Conhecer soluções →</a>
-        </div>
-        <div class="glass">
-          <span class="tag">BUSINESS HUB / PRÉVIA</span>
-          <h2>Seu negócio, conectado.</h2>
-          <div class="grid">
-            <div class="glass">
-              <small>Projetos</small>
-              <div class="metric">360°</div>
-            </div>
-            <div class="glass">
-              <small>Gestão</small>
-              <div class="metric">Digital</div>
-            </div>
-          </div>
-          <p>Planejamento · Desenvolvimento · Suporte</p>
-          <div class="bar"><i class="wide"></i></div>
-          <div class="bar"><i class="medium"></i></div>
-          <small>Ilustração da interface, não indicadores reais.</small>
-          <pre id="terminal" aria-hidden="true" class="terminal"></pre>
-        </div>
-      </section>
-    <section id="loja" aria-label="Loja virtual"><span class="tag">DURAND TECH SYSTEN</span><h2>Loja virtual</h2><p>Conheça nossos softwares gratuitos e pagos.</p><div class="row"><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="free" aria-pressed="false">Gratuitos</button><button type="button" data-filter="paid" aria-pressed="false">Pagos</button><button type="button" id="refreshStore">Atualizar catálogo</button></div><div class="grid" id="v9Catalog" aria-live="polite"></div></section>
-      <section id="servicos">
-        <span class="tag">NOSSAS SOLUÇÕES</span>
-        <h2>Tecnologia para cada desafio.</h2>
-        <div class="grid" id="services"></div>
-      </section>
-      <section id="sobre" class="glass founder" aria-labelledby="founder-title">
-        <div class="founder-photo"><img src="fundador.webp" alt="Retrato profissional do fundador da Durand Tech Systen" width="720" height="960" loading="lazy" decoding="async"></div>
-        <div>
-          <span class="tag">CONHEÇA O FUNDADOR</span>
-          <h2 id="founder-title">Otávio Renan Durand Rosa</h2>
-          <p class="accent">Fundador &amp; desenvolvedor | Durand Tech Systen</p>
-          <p>Transformo ideias em soluções tecnológicas, desenvolvendo sistemas sob medida, sites, aplicativos Android e automações para simplificar processos e ajudar negócios a crescer.</p>
-          <div class="row founder-skills"><span>Python</span><span>Web</span><span>Android</span><span>Automação</span></div>
-          <p>Tecnologia, inovação e compromisso com você.</p>
-          <a class="button primary" href="#contato">Vamos conversar</a>
-        </div>
-      </section>
-      <section id="contato" class="glass">
-        <h2>Vamos construir seu projeto?</h2>
-        <form id="lead">
-          <div class="grid">
-            <label>Nome<input type="text" name="nome" required></label
-            ><label
-              >Contato (e-mail ou telefone)<input type="text" name="contato" required
-            ></label>
-          </div>
-          <label
-            >Serviço<select name="servico" id="serviceSelect"></select></label
-          ><label
-            >Conte sobre seu projeto<textarea
-              name="descricao"
-              required
-            ></textarea></label
-          ><button type="submit" class="primary">Enviar pelo WhatsApp</button>
-          <p id="leadmsg">
-            Você poderá conferir a mensagem antes de enviar pelo WhatsApp.
-          </p>
-        </form>
-      </section>
-    </main>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otávio Renan | Técnico de Informática e Programador</title>
+<meta name="description" content="Manutenção preventiva e corretiva, montagem de PCs, redes, formatação, upgrades e desenvolvimento de sistemas. Solicite um orçamento.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#inicio">Otávio<span>Renan</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+    <a href="#orcamento">Orçamento</a><a href="#faq">Dúvidas</a>
+    <a class="btn btn-small" data-whats href="#">WhatsApp</a>
+  </nav>
+</header>
 
-    <main id="admin" aria-label="Central de gestão" hidden>
-      <div class="row between">
-        <div>
-          <span class="tag">WORKSPACE / V10</span>
-          <h2>Central de gestão</h2>
-        </div>
-        <button type="button" onclick="showSite()">Voltar ao site</button>
-        <button type="button" onclick="logout()">Sair da administração</button>
+<main>
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <p class="tag">Técnico de Informática • Programador</p>
+      <h1>Seu computador rápido, seguro e funcionando como deve.</h1>
+      <p class="lead">Manutenção, montagem de PCs, redes e sistemas sob medida para você, sua casa ou sua empresa. Atendimento claro, orçamento sem compromisso e serviço com garantia.</p>
+      <div class="actions">
+        <a class="btn btn-whats" data-whats href="#">Pedir orçamento no WhatsApp</a>
+        <a class="btn btn-outline" href="#servicos">Ver serviços</a>
       </div>
-      <div class="layout">
-        <aside class="glass side" id="side"></aside>
-        <div id="panel"></div>
-      </div>
-    </main>
-    
-    
-    <section class="glass assistant-panel" id="assistant">
-      <h3>Assistente de orçamento</h3>
-      <div id="chatlog" class="chatlog">
-        <p>Escolha uma solução para consultar o preço inicial.</p>
-      </div>
-      <select id="chatservice"></select
-      ><button type="button" onclick="chatQuote()">Consultar estimativa</button>
-      <button type="button" onclick="contactWA()">WhatsApp</button>
-    </section>
-    <footer>© Durand Tech Systen · Business Hub V10.3</footer>
-    
-    
-<dialog id="auth"><form id="login"><h2 id="loginTitle">Central administrativa</h2><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><div id="setupFields" hidden><label>Código de configuração (Vercel)<input id="setupCode" type="password" autocomplete="off"></label><label>Confirmar senha mestra<input id="confirmPassword" type="password" autocomplete="new-password"></label></div><button id="loginSubmit" class="primary">Entrar</button><button type="button" onclick="document.getElementById('auth').close()">Cancelar</button><p id="loginmsg" role="status"></p></form></dialog><script>
-const $=id=>document.getElementById(id), money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), wa=t=>'https://wa.me/5553997073648?text='+encodeURIComponent(t);
-const services=[['Sites e Landing Pages',990],['Sistemas sob medida',3500],['Automações e Python',3800],['Aplicativos Android',3800],['Suporte e manutenção',150]];
-function el(tag,text,root){const e=document.createElement(tag);if(text)e.textContent=text;if(root)root.append(e);return e;}function btn(root,text,fn){const b=el('button',text,root);b.type='button';b.onclick=async()=>{try{await fn();}catch(e){alert(e.message);}};return b;}function link(root,text,url){const a=el('a',text,root);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-async function api(action,body){const r=await fetch('/api/store?action='+action,{cache:'no-store',...(body!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});let data;try{data=await r.json();}catch{throw Error('API indisponível (HTTP '+r.status+'). Confira o deploy e a pasta api na Vercel.');}if(!r.ok)throw Error(data.error||'Falha na operação');return data;}
-function showSite(){location.hash='inicio';route();}function route(){$('site').hidden=false;$('admin').hidden=true;$('assistant').hidden=false;catalog();const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}window.addEventListener('hashchange',route);async function openManagement(){$('login').reset();$('loginmsg').textContent='Consultando configuração...';$('loginSubmit').disabled=true;$('auth').showModal();try{const x=await api('status');$('login').dataset.setup=String(!x.configured);$('setupFields').hidden=x.configured;$('setupCode').required=!x.configured;$('confirmPassword').required=!x.configured;$('loginTitle').textContent=x.configured?'Central administrativa':'Cadastrar senha mestra';$('loginSubmit').textContent=x.configured?'Entrar':'Cadastrar senha';$('loginmsg').textContent='';$('loginSubmit').disabled=false;}catch(e){$('loginmsg').textContent=e.message;}}async function logout(){await api('logout',{});$('panel').replaceChildren();showSite();}
-$('openManagement').addEventListener('click',openManagement);
-$('login').onsubmit=async e=>{e.preventDefault();try{const password=e.target.password.value;if(e.target.dataset.setup==='true'){if(password!==$('confirmPassword').value)throw Error('As senhas não coincidem.');await api('setup',{password,code:$('setupCode').value});}await api('login',{password});e.target.reset();await panel();$('auth').close();$('site').hidden=true;$('assistant').hidden=true;$('admin').hidden=false;}catch(err){$('loginmsg').textContent=err.message;}};
-let storeFilter="all", catalogRequest=0;document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{storeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));catalog();});$("refreshStore").onclick=catalog;async function catalog(){const request=++catalogRequest;const root=$('v9Catalog');root.textContent='Carregando...';try{const all=await api('catalog');if(request!==catalogRequest)return;const rows=all.filter(p=>storeFilter==='all'||(storeFilter==='free'?Number(p.price)===0:Number(p.price)>0));root.replaceChildren();if(!rows.length)el('p','Nenhum software publicado nesta categoria.',root);for(const p of rows){const a=el('article','',root);a.className='glass';if(p.image){const i=el('img','',a);i.className='v92-shot';i.src=p.image;i.alt='Captura do software';i.loading='lazy';}el('h3',p.name,a);el('p',p.description,a);el('p','Versão '+p.version+' · '+(p.price?money(p.price):'Gratuito'),a);link(a,p.price?'Comprar pelo WhatsApp':'Solicitar informações',wa('Olá! Tenho interesse em '+p.name+' ('+p.version+').'));if(!p.price&&p.download){el('p','',a);link(a,'Baixar software',p.download);}}}catch(e){if(request===catalogRequest)root.textContent=e.message;}}
-async function panel(){const rows=await api('admin');$('side').textContent='Loja virtual · '+rows.length+' produtos';const root=$('panel');root.replaceChildren();const f=el('form','',root);f.className='glass';el('h2','Cadastrar ou editar software',f);const fields=[['name','Nome'],['description','Descrição'],['version','Versão'],['price','Preço (0 = gratuito)'],['image','URL HTTPS da imagem'],['download','URL HTTPS de download gratuito']];for(const [key,label] of fields){const l=el('label',label,f);const i=el(key==='description'?'textarea':'input','',l);i.name=key;if(key==='price'){i.type='number';i.min='0';i.step='0.01';i.value='0';}if(key==='name')i.required=true;}const l=el('label','Publicar ',f), c=el('input','',l);c.type='checkbox';c.name='published';c.checked=true;const save=el('button','Salvar software',f);save.className='primary';let id='';btn(f,'Novo cadastro',()=>{id='';f.reset();});f.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{await api('save',{...Object.fromEntries(new FormData(f)),id,published:c.checked});await panel();}catch(err){alert(err.message);}finally{save.disabled=false;}};for(const p of rows){const a=el('article','',root);a.className='glass';el('h3',p.name,a);el('p',money(p.price)+' · '+(p.published?'Publicado':'Oculto'),a);btn(a,'Editar',()=>{id=p.id;for(const [key] of fields)f.elements[key].value=p[key]??'';c.checked=p.published;f.scrollIntoView();});btn(a,'Excluir',async()=>{if(confirm('Excluir este software?')){await api('delete',{id:p.id});await panel();}});}}
-for(const [name,price] of services){const a=el('article','',$('services'));a.className='glass';el('h3',name,a);el('p','A partir de '+money(price),a);for(const id of ['serviceSelect','chatservice'])el('option',name,$(id));}function contactWA(){window.open(wa('Olá! Gostaria de orçamento para '+$('chatservice').value),'_blank','noopener,noreferrer');}function chatQuote(){el('p',$('chatservice').value+': a partir de '+money(services.find(x=>x[0]===$('chatservice').value)[1]),$('chatlog'));} $('lead').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));window.open(wa(`Orçamento\nNome: ${x.nome}\nContato: ${x.contato}\nServiço: ${x.servico}\nProjeto: ${x.descricao}`),'_blank','noopener,noreferrer');};$('terminal').textContent='> DURAND TECH SYSTEN [ONLINE]\n> Loja virtual V10.3\n> Desenvolvimento • Automação • Suporte';route();if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
+      <ul class="checks"><li>✓ Orçamento rápido</li><li>✓ Atendimento residencial e empresarial</li><li>✓ Suporte pós-serviço</li></ul>
+    </div>
+    <div class="hero-card">
+      <div class="terminal"><span></span><span></span><span></span></div>
+      <pre><code>$ diagnostico --completo
+✓ Hardware verificado
+✓ Temperaturas normais
+✓ Sistema otimizado
+✓ Backup realizado
 
-</script></body></html>
+&gt; Pronto para uso</code></pre>
+      <div class="stats"><div><strong>+ Serviços</strong><small>preventiva e corretiva</small></div><div><strong>PC Gamer</strong><small>montagem e upgrade</small></div><div><strong>Redes</strong><small>Wi-Fi e cabeada</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicos">
+  <div class="container">
+    <p class="tag center">O que eu faço</p><h2>Serviços completos de informática</h2>
+    <p class="sub">Clique em um serviço para já preencher o orçamento automaticamente.</p>
+    <div class="grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<section class="section alt" id="sobre">
+  <div class="container about">
+    <div><p class="tag">Sobre</p><h2>Otávio Renan</h2>
+    <p>Técnico de Informática e Programador. Trabalho com manutenção de computadores e notebooks, infraestrutura de redes e desenvolvimento de sistemas, sites e automações para empresas e profissionais.</p>
+    <p>Meu compromisso é simples: diagnosticar o problema de verdade, explicar as opções sem enrolação e entregar o equipamento testado.</p><p>Com experiência em atendimento residencial e empresarial, garantindo qualidade e satisfação dos clientes.</p></div>
+    <div class="steps">
+      <div><b>1</b><h3>Você chama</h3><p>Descreve o problema pelo WhatsApp ou pelo formulário.</p></div>
+      <div><b>2</b><h3>Diagnóstico</h3><p>Avalio o equipamento e passo o orçamento fechado.</p></div>
+      <div><b>3</b><h3>Execução e testes</h3><p>Faço o serviço, testo tudo e entrego com orientações de uso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="orcamento">
+  <div class="container">
+    <p class="tag center">Orçamento online</p><h2>Solicite seu orçamento</h2>
+    <p class="sub">Preencha abaixo. Ao enviar, a mensagem já vai pronta para o meu WhatsApp.</p>
+    <form class="form" id="budgetForm">
+      <label>Seu nome*<input required name="nome" placeholder="Ex.: Maria Silva"></label>
+      <label>Seu WhatsApp<input name="telefone" placeholder="(53) 99999-9999"></label>
+      <label>Serviço desejado*
+        <select required name="servico" id="servicoSelect"><option value="">Selecione...</option></select>
+      </label>
+      <label>Tipo de equipamento
+        <select name="equipamento"><option>Computador / PC</option><option>Notebook</option><option>PC Gamer</option><option>Rede / Wi-Fi</option><option>Empresa / Escritório</option><option>Outro</option></select>
+      </label>
+      <label>Urgência
+        <select name="urgencia"><option>Normal</option><option>Urgente - equipamento parado</option><option>Só pesquisando preço</option></select>
+      </label>
+      <label>Atendimento
+        <select name="atendimento"><option>Levo até você</option><option>Atendimento no local</option><option>Remoto / Online</option><option>A combinar</option></select>
+      </label>
+      <label class="full">Descreva o problema ou o que precisa*
+        <textarea required name="descricao" rows="4" placeholder="Ex.: Meu notebook está muito lento, demora para ligar e trava no Chrome..."></textarea>
+      </label>
+      <button class="btn btn-whats full" type="submit">Enviar orçamento pelo WhatsApp →</button>
+      <small class="full center">Sem compromisso. Respondo em horário comercial o mais rápido possível.</small>
+    </form>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="container narrow">
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Você atende a domicílio / empresas?</summary><p>Sim, conforme a região e o tipo de serviço. Redes, impressoras e vários equipamentos geralmente são atendidos no local.</p></details>
+    <details><summary>Formatação apaga meus arquivos?</summary><p>Não precisa apagar. Faço backup dos seus arquivos importantes antes e restauro depois, sempre combinando com você.</p></details>
+    <details><summary>Você monta PC gamer com peças que eu comprar?</summary><p>Sim. Também posso ajudar a escolher as peças ideais para seu orçamento e objetivo, evitando incompatibilidade.</p></details>
+    <details><summary>Também faz sites e sistemas?</summary><p>Sim, desenvolvo sites, landing pages, sistemas de gestão e automações sob medida.</p></details>
+  </div>
+</section>
+
+<section class="cta"><div class="container"><h2>Computador com problema?</h2><p>Não espere ele parar de vez. Chame agora e peça seu orçamento.</p><a class="btn btn-light" data-whats href="#">Chamar no WhatsApp: (53) 99707-3648</a></div></section>
+</main>
+
+<footer><div class="container footer"><span>© <span id="year"></span> Otávio Renan — Técnico de Informática e Programador</span><a data-whats href="#">(53) 99707-3648</a></div></footer>
+<a class="float-whats" data-whats href="#" aria-label="WhatsApp">💬</a>
+<script src="js/script.js"></script>
+</body></html>
